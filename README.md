@@ -1,16 +1,16 @@
-# Rishabh Personal Command Center
+# Rishabh Bansal Portfolio
 
-This repo is a lightweight static-plus-Node personal command center. It serves a public portfolio shell, evidence-oriented APIs, generated SVG previews, a terminal command surface, live status checks, and a bundled Three.js constellation.
+This repo serves the public portfolio at `rishabhb.dev`. The homepage is a small, impact-focused static experience; the existing evidence and evaluation APIs remain available behind it for internal verification work.
 
 ## Runtime Shape
 
-- `index.html` and `styles.css` provide the public page.
-- `main.js` handles small progressive enhancements such as reveal motion, greeting text, and the footer year.
-- `command-center.mjs` powers the command-center UI and Three.js graph.
+- `index.html` and `styles.css` provide the public portfolio.
+- `main.js` updates the footer year and deliberately avoids scroll choreography.
+- `assets/portfolio/` contains real project captures and research artifacts.
 - `server.js` serves static assets and API endpoints.
-- `scripts/embed-runtime.mjs` bundles `command-center.mjs` into `index.html` between the runtime markers.
+- `scripts/embed-runtime.mjs` verifies that the static runtime is linked and the retired inline bundle is absent.
 - `test/api-contract.test.mjs` covers API behavior.
-- `tests/e2e/command-center.spec.mjs` covers rendered command-center behavior.
+- `tests/e2e/portfolio.spec.mjs` covers the desktop and mobile portfolio.
 
 ## Commands
 
@@ -60,6 +60,7 @@ npm run audit:visual
 ACCEPT_VISUAL_CHANGES=1 npm run audit:visual
 npm run record:changes
 npm test
+npm run test:legacy-api
 npm run test:e2e
 npm run verify
 ```

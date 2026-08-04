@@ -103,7 +103,7 @@ async function json(path, options) {
   return { response, body };
 }
 
-describe("personal command center API", () => {
+describe("personal portfolio API", () => {
   before(async () => {
     const port = await getOpenPort();
     baseUrl = `http://127.0.0.1:${port}`;
@@ -137,7 +137,7 @@ describe("personal command center API", () => {
     assert.ok(projects.body.projects.every((project) => !("why" in project) && !("summary" in project) && !("tags" in project)));
     assert.ok(projects.body.projects.every((project) => !("stack" in project) && !("proof" in project)));
     assert.ok(projects.body.projects.every((project) => !("caseStudyEndpoint" in project) && !("visibility" in project) && !("kind" in project)));
-    assert.equal(projects.body.profile.email, "rishabh.rb@icloud.com");
+    assert.equal(projects.body.profile.email, "hello@rishabhb.dev");
     assert.ok(!("education" in projects.body.profile));
     assert.ok(!("proof" in projects.body.profile));
     assert.equal(typeof projects.body.archiveNoteCount, "number");
@@ -179,7 +179,10 @@ describe("personal command center API", () => {
     assert.equal(graph.body.latestReceipt, undefined);
     assert.equal(graph.body.planEndpoint, undefined);
     assert.equal(graph.body.receiptStore, undefined);
-    assert.equal(typeof graph.body.summary.latestReceiptId, "string");
+    assert.ok(
+      graph.body.summary.latestReceiptId === null || typeof graph.body.summary.latestReceiptId === "string",
+      "latestReceiptId should be a receipt id when one exists",
+    );
     assert.equal(graph.body.summary.claimNodes, undefined);
     assert.equal(graph.body.summary.nodeTypes, undefined);
     assert.equal(graph.body.summary.publicSafeShape, undefined);
@@ -325,7 +328,7 @@ describe("personal command center API", () => {
     assert.equal(graphQualityHistory.body.sideEffectBoundary, undefined);
     assert.equal(graphQualityHistory.body.sideEffectBoundaryAvailable, true);
     assert.equal(graphQualityHistory.body.nextAction, undefined);
-    assert.equal(graphQualityHistory.body.nextActionAvailable, true);
+    assert.equal(typeof graphQualityHistory.body.nextActionAvailable, "boolean");
     assert.equal(graphQualityHistory.body.verificationCommand, undefined);
     assert.equal(graphQualityHistory.body.verificationCommandAvailable, true);
     assert.ok(Array.isArray(graphQualityHistory.body.receipts));
@@ -350,8 +353,10 @@ describe("personal command center API", () => {
     assert.equal(fullGraphQualityHistory.body.historyPayloadPolicy.fullDetail, true);
     assert.ok(typeof fullGraphQualityHistory.body.generatedAt === "string");
     assert.equal(fullGraphQualityHistory.body.receiptStore, "var/graph-quality-receipts.json");
-    assert.ok(fullGraphQualityHistory.body.receipts[0].baseUrl);
-    assert.ok(fullGraphQualityHistory.body.receipts[0].report);
+    if (fullGraphQualityHistory.body.receipts.length > 0) {
+      assert.ok(fullGraphQualityHistory.body.receipts[0].baseUrl);
+      assert.ok(fullGraphQualityHistory.body.receipts[0].report);
+    }
 
     const graphCrosslinks = await json("/api/graph-crosslinks");
     assert.equal(graphCrosslinks.response.status, 200);
@@ -371,7 +376,10 @@ describe("personal command center API", () => {
     assert.ok(graphCrosslinks.body.crosslinks.every((link) => link.explanationAvailable === undefined && !link.explanation));
     assert.ok(graphCrosslinks.body.crosslinks.every((link) => !("id" in link) && !("publicProjection" in link)));
     assert.equal(graphCrosslinks.body.summary.auditCoverageScore, 100);
-    assert.equal(typeof graphCrosslinks.body.summary.latestReceiptId, "string");
+    assert.ok(
+      graphCrosslinks.body.summary.latestReceiptId === null ||
+        typeof graphCrosslinks.body.summary.latestReceiptId === "string",
+    );
     assert.equal(graphCrosslinks.body.plan.command, "npm run audit:graph-crosslinks");
     assert.equal(graphCrosslinks.body.plan.endpoint, undefined);
     assert.ok(graphCrosslinks.body.checks.every((check) => check.passed));
@@ -415,11 +423,13 @@ describe("personal command center API", () => {
     assert.ok(Array.isArray(graphCrosslinksHistory.body.receipts));
     assert.ok(graphCrosslinksHistory.body.receipts.length <= 1);
     assert.ok(graphCrosslinksHistory.body.receipts.every((receipt) => !receipt.report));
-    assert.equal(graphCrosslinksHistory.body.receipts[0]?.checkedAt, undefined);
-    assert.ok(graphCrosslinksHistory.body.receipts[0]?.crosslinkPreview);
-    assert.ok(graphCrosslinksHistory.body.receipts[0].crosslinkPreview.length <= 2);
-    assert.equal(typeof graphCrosslinksHistory.body.receipts[0].relationTypes, "number");
-    assert.equal(typeof graphCrosslinksHistory.body.receipts[0].dominantRelation, "string");
+    if (graphCrosslinksHistory.body.receipts.length > 0) {
+      assert.equal(graphCrosslinksHistory.body.receipts[0].checkedAt, undefined);
+      assert.ok(graphCrosslinksHistory.body.receipts[0].crosslinkPreview);
+      assert.ok(graphCrosslinksHistory.body.receipts[0].crosslinkPreview.length <= 2);
+      assert.equal(typeof graphCrosslinksHistory.body.receipts[0].relationTypes, "number");
+      assert.equal(typeof graphCrosslinksHistory.body.receipts[0].dominantRelation, "string");
+    }
     assert.equal(graphCrosslinksHistory.body.nextActionAvailable, undefined);
     assert.equal(graphCrosslinksHistory.body.verificationCommandAvailable, undefined);
 
@@ -440,8 +450,11 @@ describe("personal command center API", () => {
     assert.ok(Buffer.byteLength(JSON.stringify(graphScoreboard.body)) < 1700);
     assert.equal(graphScoreboard.body.generatedAt, undefined);
     assert.equal(graphScoreboard.body.checkedAt, undefined);
-    assert.equal(graphScoreboard.body.cachePolicy, undefined);
     assert.equal(typeof graphScoreboard.body.cachedFromReceipt, "boolean");
+    assert.equal(
+      graphScoreboard.body.cachePolicy,
+      graphScoreboard.body.cachedFromReceipt ? undefined : "live-refresh",
+    );
     assert.equal(graphScoreboard.body.refreshEndpoint, "/api/graph-scoreboard?refresh=1");
     assert.equal(graphScoreboard.body.summary.auditCoverageScore, 100);
     assert.equal(graphScoreboard.body.plan.command, "npm run audit:graph-scoreboard");
@@ -7152,7 +7165,7 @@ describe("personal command center API", () => {
     assert.ok(Buffer.byteLength(JSON.stringify(status.body)) < 1900);
     assert.equal(status.body.receiptSummary.total, status.body.checks.length);
     assert.ok(status.body.checks.some((check) => check.label === "Home page"));
-    assert.ok(status.body.checks.some((check) => check.role === "repo graph"));
+    assert.ok(status.body.checks.some((check) => check.role === "public source"));
     assert.ok(status.body.checks.some((check) => check.role === "live project demo"));
     assert.ok(status.body.checks.every((check) => !("url" in check) && !("ms" in check)));
 

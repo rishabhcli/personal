@@ -596,8 +596,8 @@ const publicStaticRoutes = new Set([
   "/styles.css",
   "/main.js",
   "/favicon.svg",
-  "/desktop-hero.png",
 ]);
+const publicStaticPrefixes = ["/assets/portfolio/", "/assets/fonts/"];
 
 const securityHeaders = {
   "X-Content-Type-Options": "nosniff",
@@ -607,8 +607,8 @@ const securityHeaders = {
   "Content-Security-Policy": [
     "default-src 'self'",
     "script-src 'self' 'unsafe-inline'",
-    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-    "font-src 'self' https://fonts.gstatic.com",
+    "style-src 'self' 'unsafe-inline'",
+    "font-src 'self'",
     "img-src 'self' data: https:",
     "connect-src 'self'",
     "base-uri 'self'",
@@ -1769,8 +1769,6 @@ function graphPayload() {
     graphEdge("rishabh", "ap-stats", 55, "coursework", "AP Stats is represented as a current coursework signal."),
     graphEdge("rishabh", "openclaw", 70, "uses-system", "OpenClaw is represented as a local agent-system dependency."),
     graphEdge("rishabh", "trust-console", 74, "publishes", "The public trust console exposes claim and verification status."),
-    graphEdge("flowpr", "domain-rishabhbtech", 45, "published-at", "FlowPR is connected to the rishabhb.tech domain surface."),
-    graphEdge("admitly", "domain-rishabhbme", 45, "published-at", "Admitly is connected to the rishabhb.me domain surface."),
     graphEdge("anchormesh", "domain-rishabhbdev", 50, "published-at", "AnchorMesh is connected to the rishabhb.dev domain surface."),
   ];
   return { nodes, edges };
@@ -1883,7 +1881,7 @@ function caseStudy(slug, { detail = "summary" } = {}) {
       title: "Website role",
       body:
         project.tier === "Hero"
-          ? "Lead with this in the main command center because it combines technical depth and public signal."
+          ? "Lead with this in the public portfolio because it combines technical depth and public signal."
           : project.tier === "Archive"
             ? "Keep this in the archive or supporting lane unless it gets a tighter demo and clearer differentiation."
             : "Use this as supporting proof after the hero projects establish the pattern.",
@@ -4930,7 +4928,7 @@ function terminal(command) {
 
 function timelineLines() {
   return [
-    "2026-05 :: rishabhb.dev command center rewrite",
+    "2026-05 :: rishabhb.dev evidence-system rewrite",
     "2026-04 :: FlowPR/QAgent polish, live QA proof loops",
     "2026-03 :: MasterBuild, RePro, ReFind, FairValue, ImmiFile run",
     "2025-10 :: SmartCane research, patent, COSITE publication track",
@@ -5056,12 +5054,20 @@ async function serveStatic(req, res, pathname) {
   } else if (route === "/app-runtime") {
     filePath = path.join(root, "command-center.mjs");
   } else {
-    if (!publicStaticRoutes.has(route)) {
+    const publicPrefix = publicStaticPrefixes.find((prefix) => route.startsWith(prefix));
+    if (!publicStaticRoutes.has(route) && !publicPrefix) {
       notFound(res);
       return;
     }
     const relativeRoute = route.replace(/^\/+/, "");
     filePath = path.resolve(root, relativeRoute);
+    if (publicPrefix) {
+      const publicRoot = path.resolve(root, publicPrefix.replace(/^\/+/, ""));
+      if (!filePath.startsWith(`${publicRoot}${path.sep}`)) {
+        notFound(res);
+        return;
+      }
+    }
   }
 
   const relativePath = path.relative(root, filePath);
@@ -5084,13 +5090,20 @@ async function serveStatic(req, res, pathname) {
       ".js": "text/javascript; charset=utf-8",
       ".mjs": "text/javascript; charset=utf-8",
       ".svg": "image/svg+xml; charset=utf-8",
+      ".png": "image/png",
+      ".jpg": "image/jpeg",
+      ".jpeg": "image/jpeg",
+      ".webp": "image/webp",
+      ".ttf": "font/ttf",
       ".json": "application/json; charset=utf-8",
     }[ext] || "application/octet-stream";
 
   res.writeHead(200, {
     ...securityHeaders,
     "Content-Type": contentType,
-    "Cache-Control": route.startsWith("/vendor/") ? "public, max-age=31536000" : "no-cache",
+    "Cache-Control": route.startsWith("/vendor/") || route.startsWith("/assets/")
+      ? "public, max-age=31536000, immutable"
+      : "no-cache",
   });
   createReadStream(filePath).pipe(res);
 }
@@ -7439,7 +7452,7 @@ function startServer() {
     json(res, { error: status >= 500 ? "Internal server error" : error.message }, status);
   }
   }).listen(port, "0.0.0.0", () => {
-    console.log(`Rishabh Command Center running at http://localhost:${port}`);
+    console.log(`Rishabh Portfolio running at http://localhost:${port}`);
   });
 }
 

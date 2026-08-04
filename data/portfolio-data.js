@@ -9,10 +9,10 @@ const projects = [
     tier: "Hero",
     score: 99,
     visibility: "Private mobile + web demo",
-    repoUrl: null,
-    liveUrl: "https://aether-sos.vercel.app",
+    repoUrl: "https://github.com/rishabhcli/SafeRelay",
+    liveUrl: null,
     timeline: "Alameda Hacks, 2025",
-    outcome: "First place at Alameda Hacks with 900+ submissions.",
+    outcome: "First place at Alameda Hacks; later rebuilt as SafeRelay, winner of the JacHacks Social Impact track.",
     summary:
       "A mobile-first emergency system that turns phones into Bluetooth SOS relays when LTE coverage fails.",
     why:
@@ -331,10 +331,9 @@ const archiveNotes = [
 ];
 
 const domains = [
-  { label: "rishabhb.dev", url: "https://rishabhb.dev", role: "main command center" },
-  { label: "rishabhb.me", url: "https://rishabhb.me", role: "traditional portfolio/resume" },
-  { label: "rishabhb.tech", url: "https://www.rishabhb.tech", role: "technical/tools side" },
-  { label: "GitHub profile", url: "https://github.com/rishabhcli", role: "repo graph" },
+  { label: "rishabhb.dev", url: "https://rishabhb.dev", role: "personal portfolio" },
+  { label: "GitHub profile", url: "https://github.com/rishabhcli", role: "public source" },
+  { label: "LinkedIn profile", url: "https://www.linkedin.com/in/rb-rishabh/", role: "professional profile" },
 ];
 
 const internalChecks = [
@@ -356,17 +355,20 @@ const liveDemoChecks = projects
 
 const profile = {
   name: "Rishabh Bansal",
-  email: "rishabh.rb@icloud.com",
+  email: "hello@rishabhb.dev",
   location: "Fremont, CA",
   linkedin: "https://www.linkedin.com/in/rb-rishabh/",
   github: "https://github.com/rishabhcli",
-  headline: "Incoming @ UIUC | 4x hackathon winner",
+  headline: "Incoming @ UIUC | 6x hackathon winner",
   education: [
     "American High School, Class of 2026",
-    "University of Illinois Urbana-Champaign, Class of 2030, Information Sciences + Data Science + Computer Science",
+    "University of Illinois Urbana-Champaign, Class of 2030, Information Sciences + Data Science",
   ],
   proof: [
     "First Place, Alameda Hacks: AnchorMesh.",
+    "First Place, Social Impact at JacHacks: SafeRelay.",
+    "Third Place, Hack the Video Agent Context Graph: ZooVision.",
+    "Second Place, Best Use of Guild.ai at Memory Meets Motion: Muscle Memory.",
     "Best Use of BrowserBase, WeaveHacks: QAgent.",
     "First Place, Cognee AI-Memory Hackathon: FairValue.",
     "Best Use of InsForge, Who Is the Agent Master Hackathon: MasterBuild.",

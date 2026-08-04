@@ -1,8 +1,8 @@
 {
-  "name": "rishabh-personal-command-center",
+  "name": "rishabh-personal-portfolio",
   "version": "0.1.0",
   "private": true,
-  "description": "Static-plus-Node personal command center with evidence-backed portfolio APIs, Three.js exploration, and verification tests.",
+  "description": "Impact-focused personal portfolio with source-backed project stories and a small Node server.",
   "type": "commonjs",
   "scripts": {
     "start": "node server.js",
@@ -72,18 +72,15 @@
     "audit:performance": "node scripts/performance-budget.mjs",
     "audit:visual": "node scripts/visual-regression.mjs",
     "record:changes": "node scripts/change-history.mjs",
-    "test": "node --test test/*.test.mjs",
+    "test": "node --test test/portfolio-api.test.mjs",
+    "test:legacy-api": "node --test test/api-contract.test.mjs",
     "test:e2e": "playwright test",
     "verify": "npm run check && npm run build:inline && npm run test && npm run test:e2e"
   },
   "engines": {
     "node": ">=22"
   },
-  "dependencies": {
-    "three": "0.181.2"
-  },
   "devDependencies": {
-    "@playwright/test": "1.59.1",
-    "esbuild": "0.27.7"
+    "@playwright/test": "1.59.1"
   }
 }

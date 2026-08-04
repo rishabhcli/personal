@@ -351,7 +351,7 @@ function runtimeRouteManifest() {
       "/api/private/approvals/plan",
       "/api/private/approvals/history",
     ],
-    staticRoutes: ["/", "/index.html", "/styles.css", "/main.js", "/favicon.svg", "/desktop-hero.png", "/app-runtime", "/three-runtime"],
+    staticRoutes: ["/", "/index.html", "/styles.css", "/main.js", "/favicon.svg", "/app-runtime", "/three-runtime"],
     privateGate: {
       envVar: "ENABLE_PRIVATE_COCKPIT",
       requiredValue: "1",
