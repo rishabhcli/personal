@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Rishabh Bansal</title>
+<meta name="description" content="Rishabh Bansal builds mobile apps, hardware prototypes, and AI tools, and studies at the University of Illinois Urbana-Champaign." />
+<style>
+/* Direction 5: A New Room. Almost empty: a name, one sentence, and the full stop as the mark. */
+@font-face { font-family: "Literata"; src: url("fonts/literata-roman.woff2") format("woff2"); font-weight: 200 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Literata"; src: url("fonts/literata-italic.woff2") format("woff2"); font-weight: 200 900; font-style: italic; font-display: swap; }
+:root {
+  --stock: #f1eada; --ink: #1f1b15; --ink-2: #5c5344; --brass: #8e6d2e; --brass-deep: #7a5c22;
+  --serif: "Literata", "Iowan Old Style", Palatino, Georgia, serif;
+  --axis: clamp(22px, 21vw, 300px);
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .12 0 0 0 0 .1 0 0 0 0 .07 0 0 0 .06 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
+}
+* { box-sizing: border-box; }
+html { background: var(--stock) var(--grain); color: var(--ink); }
+body { margin: 0; font: 400 19px/1.62 var(--serif); font-optical-sizing: auto; font-variant-numeric: oldstyle-nums proportional-nums; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: var(--brass); }
+a:hover { color: var(--brass-deep); }
+:focus-visible { outline: 1px solid var(--brass-deep); outline-offset: 4px; }
+.sc { font-variant-caps: all-small-caps; letter-spacing: .06em; }
+
+.room { min-height: 100vh; min-height: 100svh; display: grid; grid-template-rows: 1fr auto 1fr; padding: 0 var(--axis); padding-right: 6vw; }
+.room .inner { grid-row: 2; }
+.room h1 { margin: 0; font-weight: 300; font-size: clamp(56px, 9.2vw, 128px); line-height: .98; letter-spacing: -.012em; font-variation-settings: "opsz" 72; }
+.stop { display: inline-block; width: .2em; height: .2em; margin-left: .05em; vertical-align: baseline; }
+.room .tag { margin: 30px 0 0; max-width: 24em; font-style: italic; font-size: 24px; line-height: 1.45; }
+.floor { grid-row: 3; align-self: end; display: flex; flex-wrap: wrap; gap: 0 30px; padding-bottom: 34px; font-size: 16px; }
+.floor a { text-decoration: none; padding: 12px 0; white-space: nowrap; }
+.floor a:hover { text-decoration: underline; text-decoration-color: var(--brass); }
+
+.below { padding: 120px 6vw 0 var(--axis); }
+.below h2 { margin: 0 0 22px; font-weight: 400; font-size: 17px; color: var(--ink-2); }
+ol.notes { list-style: none; margin: 0 0 120px; padding: 0; max-width: 40em; }
+ol.notes li { display: grid; grid-template-columns: minmax(0, 1fr) 10em 3.4em; gap: 20px; align-items: baseline; padding: 9px 0; }
+ol.notes a { font-size: 23px; text-decoration: none; }
+ol.notes a:hover { text-decoration: underline; text-decoration-color: var(--brass); }
+ol.notes .d, ol.notes .t { font-size: 16px; color: var(--ink-2); }
+ol.notes .t { text-align: right; }
+.about p { margin: 0 0 18px; max-width: 30em; }
+
+footer { padding: 110px 6vw 56px var(--axis); font-size: 16px; display: flex; flex-wrap: wrap; gap: 0 30px; align-items: baseline; }
+footer a { display: inline-block; padding: 12px 0; }
+footer .end { color: var(--ink-2); }
+
+.mail-short { display: none; }
+@media (max-width: 640px) {
+  :root { --axis: 22px; }
+  .mail-long { display: none; }
+  .mail-short { display: inline; }
+  body { font-size: 18px; }
+  .room { padding-right: 22px; }
+  .room h1 { font-size: 60px; }
+  .room .tag { font-size: 21px; margin-top: 22px; }
+  .floor { gap: 0 22px; padding-bottom: 18px; }
+  .below { padding: 80px 22px 0; }
+  ol.notes li { grid-template-columns: minmax(0, 1fr) auto; gap: 0 16px; padding: 10px 0; }
+  ol.notes li a { grid-column: 1 / -1; font-size: 22px; }
+  ol.notes { margin-bottom: 80px; }
+  footer { padding: 80px 22px 40px; gap: 0 22px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="room" aria-labelledby="name">
+    <div class="inner">
+      <h1 id="name">Rishabh Bansal<svg class="stop" viewBox="0 0 20 20" role="img" aria-label="Mark: a full stop inside a brass ring"><circle cx="10" cy="10" r="8.9" fill="none" stroke="#8e6d2e" stroke-width=".9" /><circle cx="10" cy="10" r="4.7" fill="#1f1b15" /></svg></h1>
+      <p class="tag">I build mobile apps, hardware prototypes, and AI tools, and many of them started as hackathon projects.</p>
+    </div>
+    <nav class="floor" aria-label="Primary">
+      <a class="sc" href="#notes">Build notes</a>
+      <a class="sc" href="#about">About</a>
+      <a class="sc" href="resume.html">Résumé</a>
+      <a class="sc mail-long" href="mailto:hello@rishabhb.dev">hello@rishabhb.dev</a>
+      <a class="sc mail-short" href="mailto:hello@rishabhb.dev">Email</a>
+    </nav>
+  </section>
+
+  <section class="below" id="notes" aria-labelledby="notes-title">
+    <h2 id="notes-title" class="sc">Build notes</h2>
+    <ol class="notes">
+      <li><a href="note-smartcane.html">SmartCane</a><span class="d sc">Dec 2024 – Oct 2025</span><span class="t sc">1 min</span></li>
+      <li><a href="note-saferelay.html">SafeRelay</a><span class="d sc">2026</span><span class="t sc">1 min</span></li>
+      <li><a href="note-zoovision.html">ZooVision</a><span class="d sc">Jul 2026</span><span class="t sc">1 min</span></li>
+      <li><a href="note-muscle-memory.html">Muscle Memory</a><span class="d sc">Aug 2026</span><span class="t sc">1 min</span></li>
+      <li><a href="note-qagent.html">QAgent</a><span class="d sc">2026</span><span class="t sc">1 min</span></li>
+    </ol>
+
+    <h2 id="about" class="sc">About</h2>
+    <div class="about">
+      <p>I study Information Sciences + Data Science + Computer Science at the University of Illinois Urbana-Champaign, where I am in the Class of 2030. I am from Fremont, California, and I graduated from American High School in 2026.</p>
+      <p>From July 2024 to September 2025, I was a software engineer intern at Hey, Blue!, where I worked on the iOS app and the website. Most of my other projects started at hackathons, including SafeRelay, ZooVision, Muscle Memory, and QAgent.</p>
+      <p>Outside of school and projects, I have been playing guitar for five years.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <a class="sc" href="https://github.com/rishabhcli">GitHub</a>
+  <a class="sc" href="https://www.linkedin.com/in/rb-rishabh/">LinkedIn</a>
+  <span class="end sc">Rishabh Bansal, Fremont, California, 2026</span>
+</footer>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Trailer, six directions for rishabhb.dev</title>
+<style>
+@font-face { font-family: "Literata"; src: url("fonts/literata-roman.woff2") format("woff2"); font-weight: 200 900; font-style: normal; font-display: block; }
+@font-face { font-family: "Literata"; src: url("fonts/literata-italic.woff2") format("woff2"); font-weight: 200 900; font-style: italic; font-display: block; }
+:root { --stock: #f1eada; --board: #e7ddc7; --ink: #1f1b15; --ink-2: #5c5344; --brass: #8e6d2e; }
+html, body { margin: 0; height: 100%; background: #d9cfba; }
+body { position: relative; overflow: hidden; font-family: "Literata", Georgia, serif; font-variant-numeric: oldstyle-nums; -webkit-font-smoothing: antialiased; }
+.stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; background: var(--stock); overflow: hidden; transform-origin: 50% 50%; transform: translate(-50%, -50%);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .12 0 0 0 0 .1 0 0 0 0 .07 0 0 0 .06 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>"); }
+.scene { position: absolute; inset: 0; opacity: 0; will-change: opacity; }
+
+/* A plate: board mat, keyline, and a window onto the page. */
+.mat { position: absolute; background: var(--board); padding: 20px; }
+.win { position: relative; overflow: hidden; outline: 1px solid rgb(31 27 21 / 22%); background: var(--stock); }
+.win img { position: absolute; left: 0; top: 0; width: 100%; height: auto; transform-origin: 50% 0; will-change: transform; }
+.single .mat { left: 244px; top: 52px; }
+.single .win { width: 1392px; height: 870px; }
+
+.cap { position: absolute; left: 264px; top: 1000px; display: flex; gap: 28px; align-items: baseline; font-size: 27px; color: var(--ink); }
+.cap .no { font-variant-caps: all-small-caps; letter-spacing: .08em; color: var(--ink-2); }
+.cap .name { font-variant-caps: all-small-caps; letter-spacing: .08em; font-size: 31px; }
+.cap .kind { font-style: italic; color: var(--ink-2); }
+
+.card { display: grid; place-items: center; text-align: center; }
+.card .inner { display: grid; justify-items: center; gap: 30px; }
+.card svg { width: 132px; height: 132px; }
+.card h1 { margin: 0; font-weight: 300; font-size: 112px; line-height: 1; letter-spacing: -.01em; font-variation-settings: "opsz" 72; color: var(--ink); }
+.card p { margin: 0; font-size: 32px; color: var(--ink-2); font-variant-caps: all-small-caps; letter-spacing: .1em; }
+
+.pair .mat.a { left: 76px; top: 150px; }
+.pair .mat.b { left: 1004px; top: 150px; }
+.pair .win { width: 800px; height: 500px; }
+.pair .sub { position: absolute; top: 700px; font-size: 26px; color: var(--ink-2); font-style: italic; }
+.pair .sub.a { left: 96px; }
+.pair .sub.b { left: 1024px; }
+.pair .cap { left: 96px; top: 860px; }
+
+.ctl { position: fixed; left: 16px; bottom: 12px; font: 14px/1 -apple-system, system-ui, sans-serif; color: #5c5344; display: flex; gap: 12px; align-items: center; }
+.ctl button { font: inherit; background: #f1eada; border: 1px solid #b9ab8d; padding: 6px 10px; cursor: pointer; }
+.capture .ctl { display: none; }
+.capture .stage { left: 0; top: 0; transform: none; }
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+
+  <section class="scene card" id="title">
+    <div class="inner">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="none" stroke="#1f1b15" stroke-width=".55" /><path d="M80.0 50.0L79.9 51.6L79.6 53.1L79.2 54.7L78.5 56.2L77.7 57.8L76.7 59.3L75.6 60.8L74.3 62.2L72.8 63.6L71.2 65.0L69.5 66.3L67.6 67.6L65.7 68.9L63.6 70.1L61.5 71.2L59.3 72.3L57.0 73.3L54.7 74.3L52.4 75.2L50.0 76.0L47.6 76.7L45.3 77.4L43.0 78.0L40.7 78.5L38.5 79.0L36.4 79.3L34.3 79.6L32.4 79.8L30.5 80.0L28.8 80.0L27.2 80.0L25.7 79.8L24.4 79.6L23.3 79.3L22.3 79.0L21.5 78.5L20.8 78.0L20.4 77.4L20.1 76.7L20.0 76.0L20.1 75.2L20.4 74.3L20.8 73.3L21.5 72.3L22.3 71.2L23.3 70.1L24.4 68.9L25.7 67.6L27.2 66.3L28.8 65.0L30.5 63.6L32.4 62.2L34.3 60.8L36.4 59.3L38.5 57.8L40.7 56.2L43.0 54.7L45.3 53.1L47.6 51.6L50.0 50.0L52.4 48.4L54.7 46.9L57.0 45.3L59.3 43.8L61.5 42.2L63.6 40.7L65.7 39.2L67.6 37.8L69.5 36.4L71.2 35.0L72.8 33.7L74.3 32.4L75.6 31.1L76.7 29.9L77.7 28.8L78.5 27.7L79.2 26.7L79.6 25.7L79.9 24.8L80.0 24.0L79.9 23.3L79.6 22.6L79.2 22.0L78.5 21.5L77.7 21.0L76.7 20.7L75.6 20.4L74.3 20.2L72.8 20.0L71.2 20.0L69.5 20.0L67.6 20.2L65.7 20.4L63.6 20.7L61.5 21.0L59.3 21.5L57.0 22.0L54.7 22.6L52.4 23.3L50.0 24.0L47.6 24.8L45.3 25.7L43.0 26.7L40.7 27.7L38.5 28.8L36.4 29.9L34.3 31.1L32.4 32.4L30.5 33.7L28.8 35.0L27.2 36.4L25.7 37.8L24.4 39.2L23.3 40.7L22.3 42.2L21.5 43.8L20.8 45.3L20.4 46.9L20.1 48.4L20.0 50.0L20.1 51.6L20.4 53.1L20.8 54.7L21.5 56.2L22.3 57.8L23.3 59.3L24.4 60.8L25.7 62.2L27.2 63.6L28.8 65.0L30.5 66.3L32.4 67.6L34.3 68.9L36.4 70.1L38.5 71.2L40.7 72.3L43.0 73.3L45.3 74.3L47.6 75.2L50.0 76.0L52.4 76.7L54.7 77.4L57.0 78.0L59.3 78.5L61.5 79.0L63.6 79.3L65.7 79.6L67.6 79.8L69.5 80.0L71.2 80.0L72.8 80.0L74.3 79.8L75.6 79.6L76.7 79.3L77.7 79.0L78.5 78.5L79.2 78.0L79.6 77.4L79.9 76.7L80.0 76.0L79.9 75.2L79.6 74.3L79.2 73.3L78.5 72.3L77.7 71.2L76.7 70.1L75.6 68.9L74.3 67.6L72.8 66.3L71.2 65.0L69.5 63.6L67.6 62.2L65.7 60.8L63.6 59.3L61.5 57.8L59.3 56.2L57.0 54.7L54.7 53.1L52.4 51.6L50.0 50.0L47.6 48.4L45.3 46.9L43.0 45.3L40.7 43.8L38.5 42.2L36.4 40.7L34.3 39.2L32.4 37.8L30.5 36.4L28.8 35.0L27.2 33.7L25.7 32.4L24.4 31.1L23.3 29.9L22.3 28.8L21.5 27.7L20.8 26.7L20.4 25.7L20.1 24.8L20.0 24.0L20.1 23.3L20.4 22.6L20.8 22.0L21.5 21.5L22.3 21.0L23.3 20.7L24.4 20.4L25.7 20.2L27.2 20.0L28.8 20.0L30.5 20.0L32.4 20.2L34.3 20.4L36.4 20.7L38.5 21.0L40.7 21.5L43.0 22.0L45.3 22.6L47.6 23.3L50.0 24.0L52.4 24.8L54.7 25.7L57.0 26.7L59.3 27.7L61.5 28.8L63.6 29.9L65.7 31.1L67.6 32.4L69.5 33.7L71.2 35.0L72.8 36.4L74.3 37.8L75.6 39.2L76.7 40.7L77.7 42.2L78.5 43.8L79.2 45.3L79.6 46.9L79.9 48.4L80.0 50.0Z" fill="none" stroke="#8e6d2e" stroke-width=".7" stroke-linejoin="round" /></svg>
+      <h1>Rishabh Bansal</h1>
+      <p>Six directions for rishabhb.dev</p>
+    </div>
+  </section>
+
+  <section class="scene single" id="home"><div class="mat"><div class="win"><img src="trailer/stills/home-final.jpg" alt="" /></div></div>
+    <div class="cap"><span class="name">The Part After the Demo</span><span class="kind">third pass, the leading direction</span></div></section>
+
+  <section class="scene single" id="d1"><div class="mat"><div class="win"><img src="trailer/stills/d1.jpg" alt="" /></div></div>
+    <div class="cap"><span class="no">Plate i</span><span class="name">The Part After the Demo</span><span class="kind">editorial</span></div></section>
+  <section class="scene single" id="d2"><div class="mat"><div class="win"><img src="trailer/stills/d2.jpg" alt="" /></div></div>
+    <div class="cap"><span class="no">Plate ii</span><span class="name">Many Worlds</span><span class="kind">garden and grid</span></div></section>
+  <section class="scene single" id="d3"><div class="mat"><div class="win"><img src="trailer/stills/d3.jpg" alt="" /></div></div>
+    <div class="cap"><span class="no">Plate iii</span><span class="name">Evidence Boundary</span><span class="kind">manuscript</span></div></section>
+  <section class="scene single" id="d4"><div class="mat"><div class="win"><img src="trailer/stills/d4.jpg" alt="" /></div></div>
+    <div class="cap"><span class="no">Plate iv</span><span class="name">Off Keyboard</span><span class="kind">professional and personal</span></div></section>
+  <section class="scene single" id="d5"><div class="mat"><div class="win"><img src="trailer/stills/d5.jpg" alt="" /></div></div>
+    <div class="cap"><span class="no">Plate v</span><span class="name">A New Room</span><span class="kind">almost empty</span></div></section>
+  <section class="scene single" id="d6"><div class="mat"><div class="win"><img src="trailer/stills/d6.jpg" alt="" /></div></div>
+    <div class="cap"><span class="no">Plate vi</span><span class="name">Store and Forward</span><span class="kind">denser archive</span></div></section>
+
+  <section class="scene single" id="note"><div class="mat"><div class="win"><img src="trailer/stills/note-smartcane-full.jpg" alt="" /></div></div>
+    <div class="cap"><span class="no">Plate xii</span><span class="name">SmartCane</span><span class="kind">a build note</span></div></section>
+
+  <section class="scene pair" id="pair">
+    <div class="mat a"><div class="win"><img src="trailer/stills/home-final-800.jpg" alt="" /></div></div>
+    <div class="mat b"><div class="win"><img src="trailer/stills/d3-v2.jpg" alt="" /></div></div>
+    <div class="sub a">The Part After the Demo</div>
+    <div class="sub b">Evidence Boundary</div>
+    <div class="cap"><span class="name">Two cousins</span><span class="kind">one leads with the evidence, and one annotates it</span></div>
+  </section>
+
+  <section class="scene single" id="rest"><div class="mat"><div class="win"><img src="trailer/stills/home-final.jpg" alt="" /></div></div>
+    <div class="cap"><span class="name">The Part After the Demo</span><span class="kind">third pass</span></div></section>
+
+  <section class="scene card" id="end">
+    <div class="inner">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="none" stroke="#1f1b15" stroke-width=".55" /><path d="M80.0 50.0L79.9 51.6L79.6 53.1L79.2 54.7L78.5 56.2L77.7 57.8L76.7 59.3L75.6 60.8L74.3 62.2L72.8 63.6L71.2 65.0L69.5 66.3L67.6 67.6L65.7 68.9L63.6 70.1L61.5 71.2L59.3 72.3L57.0 73.3L54.7 74.3L52.4 75.2L50.0 76.0L47.6 76.7L45.3 77.4L43.0 78.0L40.7 78.5L38.5 79.0L36.4 79.3L34.3 79.6L32.4 79.8L30.5 80.0L28.8 80.0L27.2 80.0L25.7 79.8L24.4 79.6L23.3 79.3L22.3 79.0L21.5 78.5L20.8 78.0L20.4 77.4L20.1 76.7L20.0 76.0L20.1 75.2L20.4 74.3L20.8 73.3L21.5 72.3L22.3 71.2L23.3 70.1L24.4 68.9L25.7 67.6L27.2 66.3L28.8 65.0L30.5 63.6L32.4 62.2L34.3 60.8L36.4 59.3L38.5 57.8L40.7 56.2L43.0 54.7L45.3 53.1L47.6 51.6L50.0 50.0L52.4 48.4L54.7 46.9L57.0 45.3L59.3 43.8L61.5 42.2L63.6 40.7L65.7 39.2L67.6 37.8L69.5 36.4L71.2 35.0L72.8 33.7L74.3 32.4L75.6 31.1L76.7 29.9L77.7 28.8L78.5 27.7L79.2 26.7L79.6 25.7L79.9 24.8L80.0 24.0L79.9 23.3L79.6 22.6L79.2 22.0L78.5 21.5L77.7 21.0L76.7 20.7L75.6 20.4L74.3 20.2L72.8 20.0L71.2 20.0L69.5 20.0L67.6 20.2L65.7 20.4L63.6 20.7L61.5 21.0L59.3 21.5L57.0 22.0L54.7 22.6L52.4 23.3L50.0 24.0L47.6 24.8L45.3 25.7L43.0 26.7L40.7 27.7L38.5 28.8L36.4 29.9L34.3 31.1L32.4 32.4L30.5 33.7L28.8 35.0L27.2 36.4L25.7 37.8L24.4 39.2L23.3 40.7L22.3 42.2L21.5 43.8L20.8 45.3L20.4 46.9L20.1 48.4L20.0 50.0L20.1 51.6L20.4 53.1L20.8 54.7L21.5 56.2L22.3 57.8L23.3 59.3L24.4 60.8L25.7 62.2L27.2 63.6L28.8 65.0L30.5 66.3L32.4 67.6L34.3 68.9L36.4 70.1L38.5 71.2L40.7 72.3L43.0 73.3L45.3 74.3L47.6 75.2L50.0 76.0L52.4 76.7L54.7 77.4L57.0 78.0L59.3 78.5L61.5 79.0L63.6 79.3L65.7 79.6L67.6 79.8L69.5 80.0L71.2 80.0L72.8 80.0L74.3 79.8L75.6 79.6L76.7 79.3L77.7 79.0L78.5 78.5L79.2 78.0L79.6 77.4L79.9 76.7L80.0 76.0L79.9 75.2L79.6 74.3L79.2 73.3L78.5 72.3L77.7 71.2L76.7 70.1L75.6 68.9L74.3 67.6L72.8 66.3L71.2 65.0L69.5 63.6L67.6 62.2L65.7 60.8L63.6 59.3L61.5 57.8L59.3 56.2L57.0 54.7L54.7 53.1L52.4 51.6L50.0 50.0L47.6 48.4L45.3 46.9L43.0 45.3L40.7 43.8L38.5 42.2L36.4 40.7L34.3 39.2L32.4 37.8L30.5 36.4L28.8 35.0L27.2 33.7L25.7 32.4L24.4 31.1L23.3 29.9L22.3 28.8L21.5 27.7L20.8 26.7L20.4 25.7L20.1 24.8L20.0 24.0L20.1 23.3L20.4 22.6L20.8 22.0L21.5 21.5L22.3 21.0L23.3 20.7L24.4 20.4L25.7 20.2L27.2 20.0L28.8 20.0L30.5 20.0L32.4 20.2L34.3 20.4L36.4 20.7L38.5 21.0L40.7 21.5L43.0 22.0L45.3 22.6L47.6 23.3L50.0 24.0L52.4 24.8L54.7 25.7L57.0 26.7L59.3 27.7L61.5 28.8L63.6 29.9L65.7 31.1L67.6 32.4L69.5 33.7L71.2 35.0L72.8 36.4L74.3 37.8L75.6 39.2L76.7 40.7L77.7 42.2L78.5 43.8L79.2 45.3L79.6 46.9L79.9 48.4L80.0 50.0Z" fill="none" stroke="#8e6d2e" stroke-width=".7" stroke-linejoin="round" /></svg>
+      <p>rishabhb.dev</p>
+    </div>
+  </section>
+</div>
+
+<div class="ctl"><button id="replay" type="button">Replay</button><span id="clock">0.0 s</span></div>
+
+<script>
+// Timeline in seconds. Each scene fades in over `fin`, holds, and fades out over `fout`; overlaps are dissolves.
+// `pan` moves the page inside its window from one fraction of the scrollable height to another; `zoom` is a slow push.
+const DURATION = 63;
+const SCENES = [
+  { id: "title", t0: 0.0,  t1: 4.8,  fin: 1.4, fout: 1.2 },
+  { id: "home",  t0: 3.8,  t1: 12.4, fin: 1.4, fout: 1.4, zoom: [1.0, 1.025] },
+  { id: "d1",    t0: 11.2, t1: 16.6, fin: 1.2, fout: 1.2, pan: [0.0, 0.05] },
+  { id: "d2",    t0: 15.4, t1: 20.8, fin: 1.2, fout: 1.2, pan: [0.0, 0.16] },
+  { id: "d3",    t0: 19.6, t1: 25.0, fin: 1.2, fout: 1.2, pan: [0.0, 0.10] },
+  { id: "d4",    t0: 23.8, t1: 29.2, fin: 1.2, fout: 1.2, pan: [0.0, 0.08] },
+  { id: "d5",    t0: 28.0, t1: 33.4, fin: 1.2, fout: 1.2 },
+  { id: "d6",    t0: 32.2, t1: 37.6, fin: 1.2, fout: 1.2, pan: [0.0, 0.20] },
+  { id: "note",  t0: 36.4, t1: 46.0, fin: 1.2, fout: 1.2, pan: [0.0, 0.52], panIn: 1.6, panOut: 1.4 },
+  { id: "pair",  t0: 44.8, t1: 51.6, fin: 1.2, fout: 1.2 },
+  { id: "rest",  t0: 50.4, t1: 59.4, fin: 1.2, fout: 1.6 },
+  { id: "end",   t0: 58.2, t1: 63.0, fin: 1.4, fout: 1.4 },
+];
+const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const clamp = (x) => Math.min(1, Math.max(0, x));
+const els = Object.fromEntries(SCENES.map((s) => [s.id, document.getElementById(s.id)]));
+
+function render(t) {
+  for (const s of SCENES) {
+    const el = els[s.id];
+    let o = 0;
+    if (t >= s.t0 && t <= s.t1) {
+      const a = ease(clamp((t - s.t0) / s.fin));
+      const b = ease(clamp((s.t1 - t) / s.fout));
+      o = Math.min(a, b);
+    }
+    el.style.opacity = o.toFixed(4);
+    el.style.visibility = o > 0 ? "visible" : "hidden";
+    if (o > 0 && (s.pan || s.zoom)) {
+      const img = el.querySelector(".win img");
+      const win = el.querySelector(".win");
+      const shown = img.naturalWidth ? img.naturalHeight * (win.clientWidth / img.naturalWidth) : 0;
+      const span = Math.max(0, shown - win.clientHeight);
+      const u0 = s.t0 + (s.panIn || 0), u1 = s.t1 - (s.panOut || 0);
+      const p = ease(clamp((t - u0) / (u1 - u0)));
+      const f = s.pan ? s.pan[0] + (s.pan[1] - s.pan[0]) * p : 0;
+      const z = s.zoom ? s.zoom[0] + (s.zoom[1] - s.zoom[0]) * clamp((t - s.t0) / (s.t1 - s.t0)) : 1;
+      img.style.transform = `translateY(${(-f * span).toFixed(2)}px) scale(${z.toFixed(5)})`;
+    }
+  }
+  document.getElementById("clock").textContent = `${t.toFixed(1)} s`;
+}
+window.render = render;
+window.DURATION = DURATION;
+
+function fit() {
+  const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+  window.__scale = s;
+  document.getElementById("stage").style.transform = `translate(-50%, -50%) scale(${s})`;
+}
+
+const capture = new URLSearchParams(location.search).has("capture");
+if (capture) {
+  document.documentElement.classList.add("capture");
+  window.__scale = 1;
+  render(0);
+} else {
+  fit(); addEventListener("resize", fit);
+  let start = null;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function tick(now) {
+    if (start === null) start = now;
+    const t = ((now - start) / 1000) % DURATION;
+    render(reduce ? 7 : t);
+    if (!reduce) requestAnimationFrame(tick);
+  }
+  document.fonts.ready.then(() => requestAnimationFrame(tick));
+  document.getElementById("replay").addEventListener("click", () => { start = null; requestAnimationFrame(tick); });
+}
+</script>
+</body>
+</html>

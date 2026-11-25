@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Rishabh Bansal</title>
+<meta name="description" content="Rishabh Bansal builds mobile apps, hardware prototypes, and AI tools, and studies at the University of Illinois Urbana-Champaign." />
+<style>
+/* Direction 4: Off Keyboard. A two-page spread: the work on the verso, the person on the recto. The metal here is verdigris. */
+@font-face { font-family: "Literata"; src: url("fonts/literata-roman.woff2") format("woff2"); font-weight: 200 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Literata"; src: url("fonts/literata-italic.woff2") format("woff2"); font-weight: 200 900; font-style: italic; font-display: swap; }
+:root {
+  --stock: #f1eada; --board: #e7ddc7; --ink: #1f1b15; --ink-2: #5c5344;
+  --metal: #3f6b5c; --rule: rgb(31 27 21 / 16%);
+  --serif: "Literata", "Iowan Old Style", Palatino, Georgia, serif;
+  --edge: max(5.5vw, 22px);
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .12 0 0 0 0 .1 0 0 0 0 .07 0 0 0 .06 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
+}
+* { box-sizing: border-box; }
+html { background: var(--stock) var(--grain); color: var(--ink); }
+body { margin: 0; font: 400 19px/1.6 var(--serif); font-optical-sizing: auto; font-variant-numeric: oldstyle-nums proportional-nums; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: var(--metal); }
+a:hover { color: var(--metal); }
+:focus-visible { outline: 1px solid var(--metal); outline-offset: 4px; }
+.sc { font-variant-caps: all-small-caps; letter-spacing: .06em; }
+
+.spread { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.verso { padding: 0 64px 88px var(--edge); }
+.recto { padding: 0 var(--edge) 88px 64px; background: var(--board) var(--grain); border-left: 1px solid var(--rule); }
+.bar { display: flex; align-items: center; min-height: 64px; font-size: 16px; }
+.verso .bar { justify-content: flex-start; color: var(--ink-2); }
+.recto .bar { justify-content: flex-end; }
+.bar nav { display: flex; gap: 26px; }
+.bar nav a { text-decoration: none; padding: 12px 0; white-space: nowrap; }
+.bar nav a:hover { text-decoration: underline; text-decoration-color: var(--metal); }
+
+.split-mark { position: absolute; top: 60px; left: 50%; width: 116px; height: 116px; transform: translateX(-50%); z-index: 2; }
+.name { margin: 136px 0 0; font-weight: 300; font-size: clamp(56px, 8.4vw, 116px); line-height: 1; letter-spacing: -.012em; font-variation-settings: "opsz" 72; }
+.verso .name { text-align: right; }
+.recto .name { text-align: left; font-style: italic; }
+.h1-full { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.verso .tag { margin: 34px 0 0 auto; max-width: 21em; text-align: right; font-size: 22px; line-height: 1.45; }
+.recto .tag { margin: 34px 0 0; max-width: 20em; font-style: italic; font-size: 22px; line-height: 1.45; }
+
+.page-h { margin: 76px 0 18px; font-weight: 400; font-size: 18px; }
+.verso .page-h { text-align: left; }
+ol.notes { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+ol.notes li { display: grid; grid-template-columns: minmax(0, 1fr) auto 3.4em; gap: 20px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+ol.notes a { text-decoration: none; font-size: 21px; }
+ol.notes a:hover { text-decoration: underline; text-decoration-color: var(--metal); }
+ol.notes .d, ol.notes .t { font-size: 15px; color: var(--ink-2); }
+ol.notes .t { text-align: right; }
+.job { margin: 34px 0 0; }
+.job h3 { margin: 0; font-weight: 400; font-size: 21px; }
+.job .when { font-size: 15px; color: var(--ink-2); }
+.job p { margin: 6px 0 0; max-width: 32em; }
+.verso .about p { margin: 0 0 16px; max-width: 32em; }
+.verso .more { font-size: 17px; margin-top: 22px; }
+
+.recto p { max-width: 30em; }
+.recto .warm { font-style: italic; font-size: 21px; line-height: 1.55; margin: 0 0 22px; }
+.recto h3 { margin: 30px 0 6px; font-weight: 400; font-size: 17px; }
+.recto .plain { margin: 0 0 18px; }
+.nox { margin: 40px 0 0; display: inline-block; background: var(--stock); padding: 16px 16px 12px; }
+.nox img { display: block; width: 152px; height: auto; image-rendering: pixelated; outline: 1px solid rgb(31 27 21 / 18%); }
+.nox figcaption { margin-top: 10px; font-size: 15px; font-style: italic; color: var(--ink-2); }
+.nox .no { font-style: normal; font-variant-caps: all-small-caps; letter-spacing: .06em; color: var(--ink); margin-right: .45em; }
+
+footer { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-top: 1px solid var(--rule); font-size: 16px; }
+footer > div { padding: 26px 64px 40px var(--edge); }
+footer > div + div { padding: 26px var(--edge) 40px 64px; background: var(--board) var(--grain); border-left: 1px solid var(--rule); display: flex; justify-content: flex-end; gap: 26px; align-items: baseline; }
+footer .mail { font-size: 23px; }
+footer a.sc { display: inline-block; padding: 12px 0; }
+
+@media (max-width: 860px) {
+  .spread, footer { grid-template-columns: minmax(0, 1fr); }
+  .verso { padding: 0 var(--edge) 64px; }
+  .recto { padding: 0 var(--edge) 64px; border-left: 0; border-top: 1px solid var(--rule); }
+  .split-mark { position: static; transform: none; width: 84px; height: 84px; margin: 20px 0 0 var(--edge); display: block; }
+  ol.notes li { grid-template-columns: minmax(0, 1fr) auto; row-gap: 0; }
+  ol.notes li a { grid-column: 1 / -1; }
+  ol.notes .t { text-align: right; }
+  .verso .bar { display: none; }
+  .recto .bar { display: none; }
+  .top-nav { display: flex !important; }
+  .name { margin-top: 26px; }
+  .verso .name, .verso .tag { text-align: left; margin-left: 0; }
+  .recto .name.half { display: none; }
+  .recto .page-h { margin-top: 48px; }
+  footer > div, footer > div + div { padding: 22px var(--edge) 32px; border-left: 0; justify-content: flex-start; flex-wrap: wrap; }
+}
+.top-nav { display: none; justify-content: space-between; gap: 6px; padding: 6px var(--edge) 0; font-size: 15px; }
+.top-nav a { text-decoration: none; padding: 12px 0; white-space: nowrap; letter-spacing: .04em; }
+.verso .name .rest { display: none; }
+@media (max-width: 860px) {
+  .verso .name .rest { display: inline; }
+}
+</style>
+</head>
+<body>
+
+<nav class="top-nav" aria-label="Primary (small screens)">
+  <a class="sc" href="#notes">Build notes</a>
+  <a class="sc" href="#off">Off keyboard</a>
+  <a class="sc" href="resume.html">Résumé</a>
+  <a class="sc" href="mailto:hello@rishabhb.dev">Email</a>
+</nav>
+
+<main class="spread">
+  <h1 class="h1-full">Rishabh Bansal</h1>
+
+  <svg class="split-mark" viewBox="0 0 100 100" role="img" aria-label="Mark: a circle split down the middle, graph paper on the left half and six guitar strings on the right">
+    <defs>
+      <clipPath id="left-clip"><path d="M50 4 A46 46 0 0 0 50 96 Z" /></clipPath>
+      <clipPath id="right-half"><circle cx="50" cy="50" r="46" /></clipPath>
+    </defs>
+    <circle cx="50" cy="50" r="46" fill="#f1eada" stroke="#1f1b15" stroke-width=".55" />
+    <g clip-path="url(#left-clip)" stroke="#1f1b15" stroke-width=".28" opacity=".8"><line x1="8" y1="0" x2="8" y2="100"/><line x1="15" y1="0" x2="15" y2="100"/><line x1="22" y1="0" x2="22" y2="100"/><line x1="29" y1="0" x2="29" y2="100"/><line x1="36" y1="0" x2="36" y2="100"/><line x1="43" y1="0" x2="43" y2="100"/><line x1="0" y1="8" x2="50" y2="8"/><line x1="0" y1="15" x2="50" y2="15"/><line x1="0" y1="22" x2="50" y2="22"/><line x1="0" y1="29" x2="50" y2="29"/><line x1="0" y1="36" x2="50" y2="36"/><line x1="0" y1="43" x2="50" y2="43"/><line x1="0" y1="50" x2="50" y2="50"/><line x1="0" y1="57" x2="50" y2="57"/><line x1="0" y1="64" x2="50" y2="64"/><line x1="0" y1="71" x2="50" y2="71"/><line x1="0" y1="78" x2="50" y2="78"/><line x1="0" y1="85" x2="50" y2="85"/><line x1="0" y1="92" x2="50" y2="92"/><line x1="0" y1="99" x2="50" y2="99"/></g>
+    <g clip-path="url(#right-half)" stroke="#3f6b5c"><line x1="50" y1="32.5" x2="100" y2="32.5" stroke-width="0.95"/><line x1="50" y1="39.5" x2="100" y2="39.5" stroke-width="0.8"/><line x1="50" y1="46.5" x2="100" y2="46.5" stroke-width="0.66"/><line x1="50" y1="53.5" x2="100" y2="53.5" stroke-width="0.54"/><line x1="50" y1="60.5" x2="100" y2="60.5" stroke-width="0.44"/><line x1="50" y1="67.5" x2="100" y2="67.5" stroke-width="0.36"/></g>
+    <line x1="50" y1="4" x2="50" y2="96" stroke="#1f1b15" stroke-width=".4" />
+  </svg>
+
+  <section class="verso" id="notes" aria-label="The work">
+    <div class="bar"><span class="sc">Fremont, California</span></div>
+    <p class="name" aria-hidden="true">Rishabh<span class="rest"> Bansal</span></p>
+    <p class="tag">I build mobile apps, hardware prototypes, and AI tools, and many of them started as hackathon projects.</p>
+
+    <h2 class="page-h sc">Build notes</h2>
+    <ol class="notes">
+      <li><a href="note-smartcane.html">SmartCane</a><span class="d sc">Dec 2024 – Oct 2025</span><span class="t sc">1 min</span></li>
+      <li><a href="note-saferelay.html">SafeRelay</a><span class="d sc">2026</span><span class="t sc">1 min</span></li>
+      <li><a href="note-zoovision.html">ZooVision</a><span class="d sc">Jul 2026</span><span class="t sc">1 min</span></li>
+      <li><a href="note-muscle-memory.html">Muscle Memory</a><span class="d sc">Aug 2026</span><span class="t sc">1 min</span></li>
+      <li><a href="note-qagent.html">QAgent</a><span class="d sc">2026</span><span class="t sc">1 min</span></li>
+    </ol>
+
+    <div class="job">
+      <h3>Software Engineer Intern, Hey, Blue!</h3>
+      <span class="when sc">July 2024 – September 2025</span>
+      <p>The platform reported more than 500 police-community connections across 14 states.</p>
+    </div>
+
+    <h2 class="page-h sc" id="about">About</h2>
+    <div class="about">
+      <p>I study Information Sciences + Data Science + Computer Science at the University of Illinois Urbana-Champaign, where I am in the Class of 2030. I am from Fremont, California, and I graduated from American High School in 2026.</p>
+      <p>From July 2024 to September 2025, I was a software engineer intern at Hey, Blue!, where I worked on the iOS app and the website. Most of my other projects started at hackathons, including SafeRelay, ZooVision, Muscle Memory, and QAgent.</p>
+      <p class="more"><a class="sc" href="resume.html">Résumé</a></p>
+    </div>
+  </section>
+
+  <section class="recto" id="off" aria-label="Off keyboard">
+    <div class="bar">
+      <nav aria-label="Primary">
+        <a class="sc" href="#notes">Build notes</a>
+        <a class="sc" href="#off">Off keyboard</a>
+        <a class="sc" href="resume.html">Résumé</a>
+        <a class="sc" href="mailto:hello@rishabhb.dev">Email</a>
+      </nav>
+    </div>
+    <p class="name half" aria-hidden="true">Bansal</p>
+
+    <h2 class="page-h sc">Off keyboard</h2>
+    <p class="warm">Outside of school and projects, I have been playing guitar for five years. I also speak English and Spanish, and I received the California Seal of Biliteracy.</p>
+
+    <h3 class="sc">Small tools</h3>
+    <p class="plain">I also make small tools, such as browser experiments, market-data tools, native utilities, and deployment scripts, and most of them are on GitHub.</p>
+    <h3 class="sc">Privacy utilities</h3>
+    <p class="plain">I made two Safari extensions: FreeYT plays YouTube videos through no-cookie embeds, and Navio opens Google Maps links in Apple Maps without collecting any data.</p>
+
+    <figure class="nox">
+      <img src="../assets/portfolio/nox.png" width="152" height="152" alt="Nox, the pixel-art pangolin who watches over ZooVision, wearing a headlamp and binoculars and pointing ahead." loading="lazy" />
+      <figcaption><span class="no">Plate i</span>Nox is the pixel-art pangolin mascot that appears in ZooVision.</figcaption>
+    </figure>
+  </section>
+</main>
+
+<footer>
+  <div><a class="mail" href="mailto:hello@rishabhb.dev">hello@rishabhb.dev</a></div>
+  <div>
+    <a class="sc" href="https://github.com/rishabhcli">GitHub</a>
+    <a class="sc" href="https://www.linkedin.com/in/rb-rishabh/">LinkedIn</a>
+    <span class="sc" style="color:var(--ink-2)">Rishabh Bansal, 2026</span>
+  </div>
+</footer>
+</body>
+</html>

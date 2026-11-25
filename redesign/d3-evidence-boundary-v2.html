@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Rishabh Bansal</title>
+<meta name="description" content="Rishabh Bansal builds mobile apps, hardware prototypes, and AI tools, and studies at the University of Illinois Urbana-Champaign." />
+<style>
+/* Direction 3, second pass. One axis for everything, the mark hung in the margin, and notes that no longer push the text around. */
+@font-face { font-family: "Literata"; src: url("fonts/literata-roman.woff2") format("woff2"); font-weight: 200 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Literata"; src: url("fonts/literata-italic.woff2") format("woff2"); font-weight: 200 900; font-style: italic; font-display: swap; }
+:root {
+  --stock: #f1eada; --board: #e7ddc7; --ink: #1f1b15; --ink-2: #5c5344;
+  --brass: #8e6d2e; --brass-deep: #7a5c22; --rule: rgb(31 27 21 / 16%);
+  --serif: "Literata", "Iowan Old Style", Palatino, Georgia, serif;
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .12 0 0 0 0 .1 0 0 0 0 .07 0 0 0 .06 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
+}
+* { box-sizing: border-box; }
+html { background: var(--stock) var(--grain); color: var(--ink); }
+body { margin: 0; font: 400 19px/1.62 var(--serif); font-optical-sizing: auto; font-variant-numeric: oldstyle-nums proportional-nums; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: var(--brass); }
+a:hover { color: var(--brass-deep); }
+:focus-visible { outline: 1px solid var(--brass-deep); outline-offset: 4px; }
+.sc { font-variant-caps: all-small-caps; letter-spacing: .06em; }
+
+/* One grid for the whole page: a hanging margin, the text column, a gap, and the note column. */
+.g { display: grid; grid-template-columns: [full-start] minmax(22px, 1fr) [text-start] minmax(0, 608px) [text-end] 52px [note-start] 285px [note-end] minmax(22px, 1fr) [full-end]; }
+.g > * { grid-column: text; }
+
+.running { align-items: center; padding-top: 14px; font-size: 16px; }
+.running .inner { grid-column: text-start / note-end; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--rule); }
+.running .who { color: var(--ink-2); }
+.running nav { display: flex; gap: 26px; }
+.running nav a { display: inline-block; text-decoration: none; padding: 12px 0; min-height: 44px; white-space: nowrap; }
+.running nav a:hover { text-decoration: underline; text-decoration-color: var(--brass); }
+
+.title { padding-top: 118px; align-items: start; }
+.seal { grid-column: full-start / text-start; grid-row: 1 / span 2; justify-self: end; width: 92px; height: 92px; margin: 14px 34px 0 0; }
+.title h1 { grid-row: 1; margin: 0 0 0 -.03em; font-weight: 300; font-style: italic; font-size: clamp(54px, 8.2vw, 108px); line-height: 1; letter-spacing: -.005em; font-variation-settings: "opsz" 72; white-space: nowrap; grid-column: text-start / note-end; }
+.title .tag { grid-row: 2; margin: 28px 0 0; max-width: 25em; font-size: 23px; line-height: 1.5; }
+.title .imprint { grid-row: 3; grid-column: text-start / note-end; margin: 24px 0 0; font-size: 16px; color: var(--ink-2); }
+
+.contents { padding-top: 92px; align-items: start; }
+.contents h2 { grid-row: 1; margin: 0 0 16px; font-weight: 400; font-size: 18px; }
+.contents ol { grid-row: 2; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.contents li { display: flex; align-items: baseline; gap: 12px; border-bottom: 1px solid var(--rule); font-size: 21px; }
+.contents li a { display: block; text-decoration: none; padding: 11px 0; min-height: 44px; }
+.contents li a:hover { text-decoration: underline; text-decoration-color: var(--brass); }
+.leader { flex: 1; min-width: 24px; border-bottom: 1px dotted rgb(31 27 21 / 42%); transform: translateY(-6px); }
+.contents .d { font-size: 16px; color: var(--ink-2); white-space: nowrap; }
+.contents .t { font-size: 16px; color: var(--ink-2); width: 3.4em; text-align: right; white-space: nowrap; }
+.contents .fig { grid-column: note; grid-row: 1 / span 3; margin: 6px 0 0; background: var(--board); padding: 12px 12px 10px; align-self: start; }
+.fig img { display: block; width: 100%; height: auto; outline: 1px solid rgb(31 27 21 / 22%); }
+.fig figcaption { margin-top: 9px; font-size: 14px; line-height: 1.45; font-style: italic; color: var(--ink-2); }
+.fig .no { font-style: normal; font-variant-caps: all-small-caps; letter-spacing: .06em; color: var(--ink); margin-right: .4em; }
+
+.text { padding-top: 104px; padding-bottom: 150px; align-items: start; }
+.text h2 { grid-row: 1; margin: 0 0 26px; font-weight: 400; font-size: 34px; line-height: 1.2; }
+.text p.body { margin: 0 0 20px; }
+.lead-in { font-variant-caps: all-small-caps; letter-spacing: .05em; }
+sup.m { font-size: .7em; line-height: 0; color: var(--brass); margin-left: 1px; }
+.notes-anchor { grid-column: note; grid-row: 3; position: relative; }
+.notes-anchor aside { position: absolute; top: 4px; left: 0; right: 0; font-size: 15px; line-height: 1.5; font-style: italic; color: var(--ink-2); }
+.notes-anchor aside p { margin: 0 0 14px; }
+.notes-anchor aside b { font-weight: 400; font-style: normal; color: var(--brass); margin-right: .3em; }
+.notes-anchor aside .src { font-style: normal; font-variant-caps: all-small-caps; letter-spacing: .06em; color: var(--ink); }
+
+footer { padding-bottom: 60px; }
+footer .inner { grid-column: text-start / note-end; border-top: 1px solid var(--rule); padding-top: 24px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 28px; }
+footer .mail { font-size: 25px; margin-right: auto; display: inline-block; padding: 4px 0; }
+footer a.sc { display: inline-block; padding: 12px 0; font-size: 16px; }
+footer .end { width: 100%; font-size: 15px; color: var(--ink-2); }
+
+@media (max-width: 1060px) {
+  .g { grid-template-columns: [full-start] minmax(22px, 1fr) [text-start note-start] minmax(0, 608px) [text-end note-end] minmax(22px, 1fr) [full-end]; }
+  .running .inner, footer .inner, .title h1 { grid-column: text; }
+  .seal { grid-column: text; grid-row: auto; justify-self: start; width: 72px; height: 72px; margin: 0 0 26px; }
+  .title h1 { grid-row: auto; white-space: normal; }
+  .title .tag, .title .imprint { grid-row: auto; grid-column: text; }
+  .contents .fig { grid-column: text; grid-row: auto; width: min(100%, 300px); margin-top: 34px; }
+  .contents h2, .contents ol { grid-row: auto; }
+  .notes-anchor { grid-column: text; grid-row: auto; }
+  .notes-anchor aside { position: static; border-left: 1px solid var(--brass); padding-left: 16px; margin: -4px 0 26px; }
+  .text { padding-bottom: 80px; }
+}
+@media (max-width: 600px) {
+  body { font-size: 18px; }
+  .running .who { display: none; }
+  .running nav { width: 100%; justify-content: space-between; gap: 8px; }
+  .title { padding-top: 48px; }
+  .title h1 { font-size: 58px; line-height: 1.02; }
+  .title .tag { font-size: 20px; }
+  .contents { padding-top: 64px; }
+  .contents li { flex-wrap: wrap; gap: 0 10px; font-size: 20px; }
+  .contents li a { flex-basis: 100%; padding-bottom: 2px; }
+  .leader { display: none; }
+  .contents .d { padding-bottom: 12px; }
+  .contents .t { width: auto; margin-left: auto; padding-bottom: 12px; }
+  .text { padding-top: 72px; }
+  .text h2 { font-size: 29px; }
+  footer .mail { flex-basis: 100%; }
+}
+</style>
+</head>
+<body>
+
+<header class="g running">
+  <div class="inner">
+    <span class="who sc">Rishabh Bansal</span>
+    <nav aria-label="Primary">
+      <a class="sc" href="#contents">Contents</a>
+      <a class="sc" href="#about">About</a>
+      <a class="sc" href="resume.html">Résumé</a>
+      <a class="sc" href="mailto:hello@rishabhb.dev">Email</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="g title" aria-labelledby="name">
+    <svg class="seal" viewBox="0 0 100 100" role="img" aria-label="Mark: a dagger, the sign for an evidence boundary, inside a ring">
+      <circle cx="50" cy="50" r="47" fill="none" stroke="#1f1b15" stroke-width=".55" />
+      <circle cx="50" cy="50" r="42.5" fill="none" stroke="#1f1b15" stroke-width=".3" />
+      <text x="50" y="70" text-anchor="middle" font-family="Literata, Georgia, serif" font-weight="300" font-size="60" fill="#8e6d2e">†</text>
+    </svg>
+    <h1 id="name">Rishabh Bansal</h1>
+    <p class="tag">I build mobile apps, hardware prototypes, and AI tools, and many of them started as hackathon projects.</p>
+    <p class="imprint sc">Fremont, California, and the University of Illinois Urbana-Champaign</p>
+  </section>
+
+  <section class="g contents" id="contents" aria-labelledby="contents-title">
+    <h2 id="contents-title" class="sc">Contents</h2>
+    <ol>
+      <li><a href="note-smartcane.html">SmartCane</a><span class="leader" aria-hidden="true"></span><span class="d sc">Dec 2024 – Oct 2025</span><span class="t sc">1 min</span></li>
+      <li><a href="note-saferelay.html">SafeRelay</a><span class="leader" aria-hidden="true"></span><span class="d sc">2026</span><span class="t sc">1 min</span></li>
+      <li><a href="note-zoovision.html">ZooVision</a><span class="leader" aria-hidden="true"></span><span class="d sc">Jul 2026</span><span class="t sc">1 min</span></li>
+      <li><a href="note-muscle-memory.html">Muscle Memory</a><span class="leader" aria-hidden="true"></span><span class="d sc">Aug 2026</span><span class="t sc">1 min</span></li>
+      <li><a href="note-qagent.html">QAgent</a><span class="leader" aria-hidden="true"></span><span class="d sc">2026</span><span class="t sc">1 min</span></li>
+    </ol>
+    <figure class="fig">
+      <img src="../assets/portfolio/smartcane-paper.webp" width="1077" height="1521" alt="A page from the SmartCane COSITE paper with the pulse-sensor chart, the caregiver app, and the use-case diagram." loading="lazy" />
+      <figcaption><span class="no">Plate i</span>A page from the COSITE 2025 paper about SmartCane, the first build note.</figcaption>
+    </figure>
+  </section>
+
+  <section class="g text" id="about" aria-labelledby="about-title">
+    <h2 id="about-title">About</h2>
+    <p class="body"><span class="lead-in">I study Information Sciences</span> + Data Science + Computer Science at the University of Illinois Urbana-Champaign, where I am in the Class of 2030. I am from Fremont, California, and I graduated from American High School in 2026.</p>
+    <p class="body">From July 2024 to September 2025, I was a software engineer intern at Hey, Blue!, where I worked on the iOS app and the website. Most of my other projects started at hackathons, including SafeRelay,<sup class="m">†</sup> ZooVision,<sup class="m">‡</sup> and Muscle Memory.<sup class="m">§</sup> The marked notes list what has not been verified yet for each of those projects.</p>
+    <div class="notes-anchor">
+      <aside aria-label="Evidence boundaries from the build notes">
+        <p><b>†</b><span class="src">SafeRelay.</span> The browser demo and protocol tests do not show that messages actually travel over radio, and relaying across several phones still needs a real test with three phones.</p>
+        <p><b>‡</b><span class="src">ZooVision.</span> ZooVision is not a medical device, and its accuracy at recognizing behavior has not been measured, because that needs labeled test footage.</p>
+        <p><b>§</b><span class="src">Muscle Memory.</span> The best policy raised the success rate in development from 25% to 66.7%, but it fell twice, so it was never tested on the held-out apartments.</p>
+      </aside>
+    </div>
+    <p class="body">Outside of school and projects, I have been playing guitar for five years.</p>
+  </section>
+</main>
+
+<footer class="g">
+  <div class="inner">
+    <a class="mail" href="mailto:hello@rishabhb.dev">hello@rishabhb.dev</a>
+    <a class="sc" href="https://github.com/rishabhcli">GitHub</a>
+    <a class="sc" href="https://www.linkedin.com/in/rb-rishabh/">LinkedIn</a>
+    <a class="sc" href="resume.html">Résumé</a>
+    <span class="end sc">Rishabh Bansal, 2026</span>
+  </div>
+</footer>
+</body>
+</html>

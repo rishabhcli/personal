@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>ZooVision, a build note by Rishabh Bansal</title>
+<meta name="description" content="ZooVision turns hours of overnight zoo footage into a short morning review, so keepers can spot unusual animal behavior faster." />
+<link rel="stylesheet" href="inner.css" />
+<script src="components/glass-nav.js?v=5" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the note</a>
+<glass-nav label="Primary">
+  <a href="home.html#notes">Build notes</a>
+  <a href="about.html">About</a>
+  <a href="resume.html">Résumé</a>
+  <a href="mailto:hello@rishabhb.dev">Email</a>
+</glass-nav>
+
+<main id="main" class="g note">
+  <header class="note-head">
+    <p class="byline sc"><a href="home.html">Rishabh Bansal</a></p>
+    <h1>ZooVision</h1>
+    <p class="dek">ZooVision turns hours of overnight zoo footage into a short morning review, so keepers can spot unusual animal behavior faster.</p>
+    <p class="meta sc"><span>July 2026</span><span>One-minute read</span></p>
+  </header>
+  <aside class="side recog" aria-label="Recognition">
+    <ul><li>3rd place, AWS Builder Loft</li></ul>
+    <ul class="out"><li><a class="sc" href="https://zoovision.tech">Visit ZooVision</a></li><li><a class="sc" href="https://github.com/rishabhcli/ZooVision">Source</a></li></ul>
+  </aside>
+
+  <p class="body first">I led the whole system, from sending footage to TwelveLabs for analysis to saving the results in SQLite and Neo4j. I lined up timestamps across cameras, joined events that span video chunks, and compared each animal’s night behavior with its daytime baseline. I also wrote the Python rules that sort events by urgency and a chat assistant that links each answer to the right camera and time.</p>
+  
+  <p class="body">The AI models only describe what is in each clip, and fixed Python rules decide how serious an alert is. ZooVision does not diagnose animals or suggest treatment, and when a model call fails, the gap is shown to the keeper.</p><figure class="plate" data-tone="dark"><img src="../assets/portfolio/zoovision.webp" width="1536" height="1024" alt="The ZooVision overnight evidence workspace with a night camera feed, an event timeline, and evidence details." /><figcaption><span class="no">Plate i</span>The review screen shows the camera feeds, the event timeline, and the details for each alert.</figcaption></figure><p class="body">Keepers can play the footage, read the model’s notes, see a timeline of events, and mark alerts as handled, all in one workspace. I built ZooVision with two others, and it won third place at the Hack the Video Agent Context Graph hackathon at AWS Builder Loft.<sup class="m">†</sup></p><aside class="side boundary" aria-label="Evidence boundary"><p><b>†</b>ZooVision is not a medical device, and its accuracy at recognizing behavior has not been measured, because that needs labeled test footage.</p></aside>
+
+  <table class="measures"><tr><td>3rd place</td><td>AWS Builder Loft</td></tr><tr><td>10 sources</td><td>Combined in one review workspace</td></tr><tr><td>Python rules</td><td>Decide how serious each alert is</td></tr></table>
+  
+
+  <nav class="others" aria-label="Other build notes">
+    <h2 class="sc">Other build notes</h2>
+    <ol><li class="row"><div class="t-wrap"><a class="t" href="note-smartcane.html"><span class="u">SmartCane</span></a></div><span class="d sc">Dec 2024 – Oct 2025</span><span class="m sc">1 min</span></li><li class="row"><div class="t-wrap"><a class="t" href="note-saferelay.html"><span class="u">SafeRelay</span></a></div><span class="d sc">2026</span><span class="m sc">1 min</span></li><li class="row"><div class="t-wrap"><a class="t" href="note-muscle-memory.html"><span class="u">Muscle Memory</span></a></div><span class="d sc">Aug 2026</span><span class="m sc">1 min</span></li><li class="row"><div class="t-wrap"><a class="t" href="note-qagent.html"><span class="u">QAgent</span></a></div><span class="d sc">2026</span><span class="m sc">1 min</span></li></ol>
+  </nav>
+</main>
+
+<footer class="foot">
+  <div>
+    <a class="mail" href="mailto:hello@rishabhb.dev">hello@rishabhb.dev</a>
+  </div>
+  <ul>
+    <li><a class="sc" href="https://github.com/rishabhcli">GitHub</a></li>
+    <li><a class="sc" href="https://www.linkedin.com/in/rb-rishabh/">LinkedIn</a></li>
+    <li><a class="sc" href="resume.html">Résumé</a></li>
+  </ul>
+  <p class="end sc">Rishabh Bansal, 2026</p>
+</footer>
+</body>
+</html>

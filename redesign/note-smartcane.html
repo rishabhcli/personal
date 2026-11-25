@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>SmartCane, a build note by Rishabh Bansal</title>
+<meta name="description" content="SmartCane is a cane prototype, built for about $70, that detects obstacles and falls and connects to a Bluetooth app for caregivers." />
+<link rel="stylesheet" href="inner.css" />
+<script src="components/glass-nav.js?v=5" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the note</a>
+<glass-nav label="Primary">
+  <a href="home.html#notes">Build notes</a>
+  <a href="about.html">About</a>
+  <a href="resume.html">Résumé</a>
+  <a href="mailto:hello@rishabhb.dev">Email</a>
+</glass-nav>
+
+<main id="main" class="g note">
+  <header class="note-head">
+    <p class="byline sc"><a href="home.html">Rishabh Bansal</a></p>
+    <h1>SmartCane</h1>
+    <p class="dek">SmartCane is a cane prototype, built for about $70, that detects obstacles and falls and connects to a Bluetooth app for caregivers.</p>
+    <p class="meta sc"><span>December 2024 to October 2025</span><span>One-minute read</span></p>
+  </header>
+  <aside class="side recog" aria-label="Recognition">
+    <ul><li>1st place, Alameda County Science and Engineering Fair</li><li>1st place, Stem4All</li><li>State-level presenter, California Science and Engineering Fair</li><li>COSITE 2025 paper, published by IEEE</li><li>U.S. provisional patent application</li></ul>
+    <ul class="out"><li><a class="sc" href="https://ieeexplore.ieee.org/document/11414341">Read the paper on IEEE Xplore</a></li></ul>
+  </aside>
+
+  <p class="body first">I designed the Arduino hardware and sensors with two others, built the Android app that caregivers connect to over Bluetooth, ran the measurements, and cowrote <a href="https://ieeexplore.ieee.org/document/11414341">the COSITE 2025 paper</a>. A U.S. provisional patent application for SmartCane has been filed under the title “An Assistive Sensory-Based System for Integrated Fall and Obstacle Detection.”</p>
+  <aside class="side" aria-label="Note"><p>The idea started in the MIT Beaver Works assistive technology program in 2023–24.</p></aside>
+  <p class="body">Ultrasonic sensors measure the distance to obstacles and changes in the ground, and a gyroscope detects when the user falls. A pulse sensor sends heart-rate data to the phone app through an HC-05 Bluetooth module, and thermoelectric modules turn temperature differences into power for the LEDs.</p><figure class="plate tall"><img src="../assets/portfolio/smartcane-paper.webp" width="1077" height="1521" alt="A page from the SmartCane COSITE paper with the pulse-sensor chart, the caregiver app on a phone, and the use-case diagram." /><figcaption><span class="no">Plate i</span>A page from the COSITE 2025 paper with the pulse-sensor chart and the caregiver app.</figcaption></figure><p class="body">In our tests, the cane measured obstacle distance with 97.75% ± 1.2% accuracy up to 1.5 meters and detected all 27 simulated falls. It had no false alarms in 18 trials without a fall, and its heart-rate readings were off by 3.10 BPM on average compared with a consumer pulse oximeter.<sup class="m">†</sup></p><aside class="side boundary" aria-label="Evidence boundary"><p><b>†</b>These results come from early bench tests and simulated falls, and the cane has not been tested in a clinical study or with elderly users.</p></aside>
+
+  <table class="measures"><tr><td>97.75% ± 1.2%</td><td>Obstacle-distance accuracy up to 1.5 meters</td></tr><tr><td>27 of 27</td><td>Simulated falls detected</td></tr><tr><td>0 of 18</td><td>False alarms in trials without a fall</td></tr><tr><td>3.10 BPM</td><td>Average heart-rate error against a pulse oximeter</td></tr></table>
+  <section class="citation" aria-labelledby="cite-h"><h2 class="sc" id="cite-h">Citation</h2><p class="cite">“An Assistive Sensory-Based System for Integrated Fall and Obstacle Detection,” in the proceedings of the 2025 3rd International Conference on Computer System, Information Technology, and Electrical Engineering (COSITE), IEEE, 2025, <a href="https://doi.org/10.1109/COSITE68330.2025.11414341">doi:10.1109/COSITE68330.2025.11414341</a>.</p></section>
+
+  <nav class="others" aria-label="Other build notes">
+    <h2 class="sc">Other build notes</h2>
+    <ol><li class="row"><div class="t-wrap"><a class="t" href="note-saferelay.html"><span class="u">SafeRelay</span></a></div><span class="d sc">2026</span><span class="m sc">1 min</span></li><li class="row"><div class="t-wrap"><a class="t" href="note-zoovision.html"><span class="u">ZooVision</span></a></div><span class="d sc">Jul 2026</span><span class="m sc">1 min</span></li><li class="row"><div class="t-wrap"><a class="t" href="note-muscle-memory.html"><span class="u">Muscle Memory</span></a></div><span class="d sc">Aug 2026</span><span class="m sc">1 min</span></li><li class="row"><div class="t-wrap"><a class="t" href="note-qagent.html"><span class="u">QAgent</span></a></div><span class="d sc">2026</span><span class="m sc">1 min</span></li></ol>
+  </nav>
+</main>
+
+<footer class="foot">
+  <div>
+    <a class="mail" href="mailto:hello@rishabhb.dev">hello@rishabhb.dev</a>
+  </div>
+  <ul>
+    <li><a class="sc" href="https://github.com/rishabhcli">GitHub</a></li>
+    <li><a class="sc" href="https://www.linkedin.com/in/rb-rishabh/">LinkedIn</a></li>
+    <li><a class="sc" href="resume.html">Résumé</a></li>
+  </ul>
+  <p class="end sc">Rishabh Bansal, 2026</p>
+</footer>
+</body>
+</html>

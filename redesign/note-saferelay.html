@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>SafeRelay, a build note by Rishabh Bansal</title>
+<meta name="description" content="SafeRelay passes SOS messages from phone to phone over Bluetooth when cell service and Wi-Fi are down, and it shows responders each alert once any phone reconnects." />
+<link rel="stylesheet" href="inner.css" />
+<script src="components/glass-nav.js?v=5" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the note</a>
+<glass-nav label="Primary">
+  <a href="home.html#notes">Build notes</a>
+  <a href="about.html">About</a>
+  <a href="resume.html">Résumé</a>
+  <a href="mailto:hello@rishabhb.dev">Email</a>
+</glass-nav>
+
+<main id="main" class="g note">
+  <header class="note-head">
+    <p class="byline sc"><a href="home.html">Rishabh Bansal</a></p>
+    <h1>SafeRelay</h1>
+    <p class="dek">SafeRelay passes SOS messages from phone to phone over Bluetooth when cell service and Wi-Fi are down, and it shows responders each alert once any phone reconnects.</p>
+    <p class="meta sc"><span>2026</span><span>One-minute read</span></p>
+  </header>
+  <aside class="side recog" aria-label="Recognition">
+    <ul><li>1st place, Alameda Hacks</li><li>1st place, JacHacks Social Impact</li></ul>
+    
+  </aside>
+
+  <p class="body first">I led the product and engineering work on the responder dashboard and on the SafeRelay rebuild. That included the iOS Bluetooth code, checking and removing duplicate messages, background syncing, local notifications, and uploading messages to the Jac cloud backend.</p>
+  
+  <p class="body">Each phone saves messages locally, broadcasts and scans for nearby phones over Bluetooth Low Energy, and forwards each message a limited number of times before it expires. When a phone reconnects, it uploads each message once, and the dashboard shows it next to public hazard data from USGS, NWS, NOAA, and GDACS.</p><figure class="plate" data-tone="dark"><img src="../assets/portfolio/anchormesh.webp" width="1440" height="1000" alt="The AnchorMesh demo showing an SOS packet moving through phone, relay, volunteer, gateway, and command nodes." /><figcaption><span class="no">Plate i</span>The demo simulates a message moving through a phone, a relay, a volunteer, and a gateway to the command center.</figcaption></figure><p class="body">I built SafeRelay with two others, starting from an earlier version called AnchorMesh. AnchorMesh won first place at Alameda Hacks in 2025, and the rebuild with Jac, Capacitor, and native iOS code won the Social Impact track at JacHacks in 2026.<sup class="m">†</sup></p><aside class="side boundary" aria-label="Evidence boundary"><p><b>†</b>The browser demo and protocol tests do not show that messages actually travel over radio, and relaying across several phones still needs a real test with three phones.</p></aside>
+
+  <table class="measures"><tr><td>1st place</td><td>Alameda Hacks</td></tr><tr><td>1st place</td><td>JacHacks Social Impact</td></tr><tr><td>Works offline</td><td>Messages are stored and forwarded over Bluetooth</td></tr></table>
+  
+
+  <nav class="others" aria-label="Other build notes">
+    <h2 class="sc">Other build notes</h2>
+    <ol><li class="row"><div class="t-wrap"><a class="t" href="note-smartcane.html"><span class="u">SmartCane</span></a></div><span class="d sc">Dec 2024 – Oct 2025</span><span class="m sc">1 min</span></li><li class="row"><div class="t-wrap"><a class="t" href="note-zoovision.html"><span class="u">ZooVision</span></a></div><span class="d sc">Jul 2026</span><span class="m sc">1 min</span></li><li class="row"><div class="t-wrap"><a class="t" href="note-muscle-memory.html"><span class="u">Muscle Memory</span></a></div><span class="d sc">Aug 2026</span><span class="m sc">1 min</span></li><li class="row"><div class="t-wrap"><a class="t" href="note-qagent.html"><span class="u">QAgent</span></a></div><span class="d sc">2026</span><span class="m sc">1 min</span></li></ol>
+  </nav>
+</main>
+
+<footer class="foot">
+  <div>
+    <a class="mail" href="mailto:hello@rishabhb.dev">hello@rishabhb.dev</a>
+  </div>
+  <ul>
+    <li><a class="sc" href="https://github.com/rishabhcli">GitHub</a></li>
+    <li><a class="sc" href="https://www.linkedin.com/in/rb-rishabh/">LinkedIn</a></li>
+    <li><a class="sc" href="resume.html">Résumé</a></li>
+  </ul>
+  <p class="end sc">Rishabh Bansal, 2026</p>
+</footer>
+</body>
+</html>

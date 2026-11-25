@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Rishabh Bansal</title>
+<meta name="description" content="Rishabh Bansal builds mobile apps, hardware prototypes, and AI tools, and studies at the University of Illinois Urbana-Champaign." />
+<style>
+/* Direction 2: Many Worlds. A salon hang: every plate at its own ratio, centered on one brass line. */
+@font-face { font-family: "Literata"; src: url("fonts/literata-roman.woff2") format("woff2"); font-weight: 200 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Literata"; src: url("fonts/literata-italic.woff2") format("woff2"); font-weight: 200 900; font-style: italic; font-display: swap; }
+:root {
+  --stock: #f1eada; --board: #e7ddc7; --ink: #1f1b15; --ink-2: #5c5344;
+  --brass: #8e6d2e; --brass-deep: #7a5c22; --rule: rgb(31 27 21 / 16%);
+  --serif: "Literata", "Iowan Old Style", Palatino, Georgia, serif;
+  --edge: max(6vw, 22px);
+  --u: min(224px, 17.4vw);
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .12 0 0 0 0 .1 0 0 0 0 .07 0 0 0 .06 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
+}
+* { box-sizing: border-box; }
+html { background: var(--stock) var(--grain); color: var(--ink); }
+body { margin: 0; font: 400 19px/1.6 var(--serif); font-optical-sizing: auto; font-variant-numeric: oldstyle-nums proportional-nums; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: var(--brass); }
+a:hover { color: var(--brass-deep); }
+:focus-visible { outline: 1px solid var(--brass-deep); outline-offset: 4px; }
+.sc { font-variant-caps: all-small-caps; letter-spacing: .06em; }
+
+header.site { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 30px; align-items: start; padding: 40px var(--edge) 0; }
+.rosette { width: 84px; height: 84px; display: block; margin-top: 6px; }
+header.site h1 { margin: 0; font-weight: 300; font-size: clamp(52px, 7.2vw, 96px); line-height: 1; letter-spacing: -.01em; font-variation-settings: "opsz" 72; }
+header.site .tag { margin: 16px 0 0; max-width: 30em; font-style: italic; font-size: 22px; line-height: 1.45; }
+header.site nav { display: flex; gap: 26px; font-size: 16px; padding-top: 14px; }
+header.site nav a { text-decoration: none; padding: 12px 0; white-space: nowrap; }
+header.site nav a:hover { text-decoration: underline; text-decoration-color: var(--brass); }
+
+.wall { padding: 84px var(--edge) 40px; }
+.wall-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 44px; font-size: 16px; color: var(--ink-2); }
+.wall-head h2 { margin: 0; font-weight: 400; font-size: 17px; color: var(--ink); }
+.row { position: relative; display: flex; justify-content: center; align-items: center; gap: 56px; margin-bottom: 150px; }
+.row::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--brass); opacity: .75; }
+.item { position: relative; margin: 0; }
+.mat { position: relative; background: var(--board); padding: 18px 18px 22px; }
+.mat img { display: block; width: calc(var(--u) * var(--r)); max-width: 100%; height: auto; outline: 1px solid rgb(31 27 21 / 22%); }
+.item figcaption { position: absolute; top: calc(100% + 14px); left: 0; right: 0; }
+.item h3 { margin: 0; font-weight: 400; font-size: 19px; line-height: 1.3; }
+.item h3 a { text-decoration: none; }
+.item h3 a:hover { text-decoration: underline; text-decoration-color: var(--brass); }
+.item .meta { display: block; margin-top: 2px; font-size: 15px; color: var(--ink-2); }
+
+.about { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 72px; padding: 40px var(--edge) 80px; }
+.about .label { border-top: 1px solid var(--rule); padding-top: 18px; }
+.about h2 { margin: 0; font-weight: 400; font-size: 30px; line-height: 1.2; max-width: 11em; }
+.about .copy { border-top: 1px solid var(--rule); padding-top: 18px; }
+.about .copy p { margin: 0 0 18px; max-width: 34em; }
+
+footer { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; flex-wrap: wrap; padding: 26px var(--edge) 44px; border-top: 1px solid var(--rule); margin: 0 var(--edge); padding-left: 0; padding-right: 0; font-size: 16px; }
+footer .mail { font-size: 23px; }
+footer ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 26px; }
+footer ul a { display: inline-block; padding: 12px 0; }
+footer .year { color: var(--ink-2); }
+
+@media (max-width: 1040px) {
+  .row { flex-wrap: wrap; gap: 110px 44px; }
+  .row::before { display: none; }
+}
+@media (max-width: 760px) {
+  header.site { grid-template-columns: minmax(0, 1fr); padding-top: 12px; }
+  header.site nav { order: -1; justify-content: space-between; gap: 10px; padding-top: 0; margin-bottom: 26px; }
+  .rosette { width: 64px; height: 64px; margin: 0 0 18px; }
+  header.site h1 { font-size: 56px; }
+  header.site .tag { font-size: 20px; }
+  .wall { padding-top: 52px; }
+  .wall-head { flex-direction: column; gap: 4px; margin-bottom: 26px; }
+  .row { flex-direction: column; align-items: stretch; gap: 36px; margin-bottom: 36px; }
+  .mat img { width: 100%; }
+  .item figcaption { position: static; margin-top: 12px; }
+  .about { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .about .copy { border-top: 0; }
+  .mail-long { display: none; }
+}
+@media (min-width: 761px) { .mail-short { display: none; } }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <svg class="rosette" viewBox="0 0 100 100" role="img" aria-label="Mark: a guitar rosette drawn in hairlines">
+    <g fill="none" stroke="#1f1b15">
+      <circle cx="50" cy="50" r="47" stroke-width=".5" />
+      <circle cx="50" cy="50" r="43.5" stroke-width=".35" />
+      <circle cx="50" cy="50" r="42.2" stroke-width=".35" />
+      <circle cx="50" cy="50" r="31.8" stroke-width=".35" />
+      <circle cx="50" cy="50" r="30.5" stroke-width=".35" />
+      <circle cx="50" cy="50" r="24" stroke-width=".5" />
+    </g>
+    <g id="herring" fill="none" stroke="#8e6d2e" stroke-width=".45"><path d="M82.60 50.00L91.27 53.25L82.20 55.10L90.26 59.66L81.00 60.07L88.25 65.84L79.05 64.80L85.30 71.63L76.37 69.16L81.48 76.89L73.05 73.05L76.89 81.48L69.16 76.37L71.63 85.30L64.80 79.05L65.84 88.25L60.07 81.00L59.66 90.26L55.10 82.20L53.25 91.27L50.00 82.60L46.75 91.27L44.90 82.20L40.34 90.26L39.93 81.00L34.16 88.25L35.20 79.05L28.37 85.30L30.84 76.37L23.11 81.48L26.95 73.05L18.52 76.89L23.63 69.16L14.70 71.63L20.95 64.80L11.75 65.84L19.00 60.07L9.74 59.66L17.80 55.10L8.73 53.25L17.40 50.00L8.73 46.75L17.80 44.90L9.74 40.34L19.00 39.93L11.75 34.16L20.95 35.20L14.70 28.37L23.63 30.84L18.52 23.11L26.95 26.95L23.11 18.52L30.84 23.63L28.37 14.70L35.20 20.95L34.16 11.75L39.93 19.00L40.34 9.74L44.90 17.80L46.75 8.73L50.00 17.40L53.25 8.73L55.10 17.80L59.66 9.74L60.07 19.00L65.84 11.75L64.80 20.95L71.63 14.70L69.16 23.63L76.89 18.52L73.05 26.95L81.48 23.11L76.37 30.84L85.30 28.37L79.05 35.20L88.25 34.16L81.00 39.93L90.26 40.34L82.20 44.90L91.27 46.75L82.60 50.00"/><path d="M91.40 50.00L82.50 52.56L90.89 56.48L81.70 57.61L89.37 62.79L80.12 62.48L86.89 68.80L77.80 67.03L83.49 74.33L74.79 71.17L79.27 79.27L71.17 74.79L74.33 83.49L67.03 77.80L68.80 86.89L62.48 80.12L62.79 89.37L57.61 81.70L56.48 90.89L52.56 82.50L50.00 91.40L47.44 82.50L43.52 90.89L42.39 81.70L37.21 89.37L37.52 80.12L31.20 86.89L32.97 77.80L25.67 83.49L28.83 74.79L20.73 79.27L25.21 71.17L16.51 74.33L22.20 67.03L13.11 68.80L19.88 62.48L10.63 62.79L18.30 57.61L9.11 56.48L17.50 52.56L8.60 50.00L17.50 47.44L9.11 43.52L18.30 42.39L10.63 37.21L19.88 37.52L13.11 31.20L22.20 32.97L16.51 25.67L25.21 28.83L20.73 20.73L28.83 25.21L25.67 16.51L32.97 22.20L31.20 13.11L37.52 19.88L37.21 10.63L42.39 18.30L43.52 9.11L47.44 17.50L50.00 8.60L52.56 17.50L56.48 9.11L57.61 18.30L62.79 10.63L62.48 19.88L68.80 13.11L67.03 22.20L74.33 16.51L71.17 25.21L79.27 20.73L74.79 28.83L83.49 25.67L77.80 32.97L86.89 31.20L80.12 37.52L89.37 37.21L81.70 42.39L90.89 43.52L82.50 47.44L91.40 50.00"/></g>
+  </svg>
+  <div>
+    <h1>Rishabh Bansal</h1>
+    <p class="tag">I build mobile apps, hardware prototypes, and AI tools, and many of them started as hackathon projects.</p>
+  </div>
+  <nav aria-label="Primary">
+    <a class="sc" href="#wall">Build notes</a>
+    <a class="sc" href="#about">About</a>
+    <a class="sc" href="resume.html">Résumé</a>
+    <a class="sc" href="mailto:hello@rishabhb.dev">Email</a>
+  </nav>
+</header>
+
+<main>
+  <section class="wall" id="wall" aria-labelledby="wall-title">
+    <div class="wall-head">
+      <h2 id="wall-title" class="sc">Build notes</h2>
+      <span>Each note explains what the project does, which parts I built, and what has not been verified yet.</span>
+    </div>
+
+    <div class="row">
+      <figure class="item">
+        <div class="mat"><img style="--r: 1.012" src="../assets/portfolio/smartcane-paper.webp" width="1077" height="1521" alt="A page from the SmartCane COSITE paper with the pulse-sensor chart, the caregiver app, and the use-case diagram." loading="lazy" /></div>
+        <figcaption><h3><a href="note-smartcane.html">SmartCane</a></h3><span class="meta sc">Dec 2024 – Oct 2025, 1 min read</span></figcaption>
+      </figure>
+      <figure class="item">
+        <div class="mat"><img style="--r: 1.44" src="../assets/portfolio/anchormesh.webp" width="1440" height="1000" alt="The AnchorMesh demo showing an SOS packet moving through phone, relay, volunteer, gateway, and command nodes." loading="lazy" /></div>
+        <figcaption><h3><a href="note-saferelay.html">SafeRelay</a></h3><span class="meta sc">2026, 1 min read</span></figcaption>
+      </figure>
+      <figure class="item">
+        <div class="mat"><img style="--r: 1.5" src="../assets/portfolio/zoovision.webp" width="1536" height="1024" alt="The ZooVision overnight evidence workspace with a night camera feed, an event timeline, and evidence details." loading="lazy" /></div>
+        <figcaption><h3><a href="note-zoovision.html">ZooVision</a></h3><span class="meta sc">Jul 2026, 1 min read</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="row">
+      <figure class="item">
+        <div class="mat"><img style="--r: 1.469" src="../assets/portfolio/muscle-memory.webp" width="1200" height="817" alt="The Muscle Memory household simulator with MM-01, a live evaluation panel, and world controls." loading="lazy" /></div>
+        <figcaption><h3><a href="note-muscle-memory.html">Muscle Memory</a></h3><span class="meta sc">Aug 2026, 1 min read</span></figcaption>
+      </figure>
+      <figure class="item">
+        <div class="mat"><img style="--r: 1.519" src="../assets/portfolio/qagent.webp" width="1600" height="1053" alt="The QAgent desktop app showing a verified repair run with nine checksummed artifacts." loading="lazy" /></div>
+        <figcaption><h3><a href="note-qagent.html">QAgent</a></h3><span class="meta sc">2026, 1 min read</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="about" id="about" aria-labelledby="about-title">
+    <div class="label"><h2 id="about-title">About</h2></div>
+    <div class="copy">
+      <p>I study Information Sciences + Data Science + Computer Science at the University of Illinois Urbana-Champaign, where I am in the Class of 2030. I am from Fremont, California, and I graduated from American High School in 2026.</p>
+      <p>From July 2024 to September 2025, I was a software engineer intern at Hey, Blue!, where I worked on the iOS app and the website. Most of my other projects started at hackathons, including SafeRelay, ZooVision, Muscle Memory, and QAgent.</p>
+      <p>Outside of school and projects, I have been playing guitar for five years.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <a class="mail" href="mailto:hello@rishabhb.dev">hello@rishabhb.dev</a>
+  <ul>
+    <li><a class="sc" href="https://github.com/rishabhcli">GitHub</a></li>
+    <li><a class="sc" href="https://www.linkedin.com/in/rb-rishabh/">LinkedIn</a></li>
+    <li><a class="sc" href="resume.html">Résumé</a></li>
+  </ul>
+  <span class="year sc">Rishabh Bansal, Fremont, California, 2026</span>
+</footer>
+</body>
+</html>

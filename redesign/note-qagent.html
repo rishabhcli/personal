@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>QAgent, a build note by Rishabh Bansal</title>
+<meta name="description" content="QAgent helps developers fix web bugs faster by reproducing each bug, testing a fix in a separate copy of the code, and attaching before-and-after proof to the pull request." />
+<link rel="stylesheet" href="inner.css" />
+<script src="components/glass-nav.js?v=5" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the note</a>
+<glass-nav label="Primary">
+  <a href="home.html#notes">Build notes</a>
+  <a href="about.html">About</a>
+  <a href="resume.html">Résumé</a>
+  <a href="mailto:hello@rishabhb.dev">Email</a>
+</glass-nav>
+
+<main id="main" class="g note">
+  <header class="note-head">
+    <p class="byline sc"><a href="home.html">Rishabh Bansal</a></p>
+    <h1>QAgent</h1>
+    <p class="dek">QAgent helps developers fix web bugs faster by reproducing each bug, testing a fix in a separate copy of the code, and attaching before-and-after proof to the pull request.</p>
+    <p class="meta sc"><span>2026</span><span>One-minute read</span></p>
+  </header>
+  <aside class="side recog" aria-label="Recognition">
+    <ul><li>Winner, Best Use of Browserbase</li></ul>
+    <ul class="out"><li><a class="sc" href="https://github.com/rishabhcli/QAgent">Source</a></li></ul>
+  </aside>
+
+  <p class="body first">I designed the four steps QAgent runs through, which are testing, triage, fixing, and verifying, and then rebuilt it as one program that works as a desktop app, a command-line tool, and an MCP server. It saves each run in SQLite so a run can continue after a restart, makes each fix in a separate Git worktree, and keeps the screenshots, logs, and checksums with the result.</p>
+  
+  <p class="body">QAgent finds the commands a project uses, opens the app in a real Chromium browser, and records the steps where it fails. It then sends the failure to an AI model for a fix, checks the fix in a new run, and opens a pull request only when the GitHub settings allow it.</p><figure class="plate"><img src="../assets/portfolio/qagent.webp" width="1600" height="1053" alt="The QAgent desktop app showing a verified repair run with nine checksummed artifacts." /><figcaption><span class="no">Plate i</span>A finished repair run in the QAgent desktop app, with the screenshots and logs from before and after the fix.</figcaption></figure><p class="body">QAgent will not publish a change when the code has uncommitted edits or the change is sensitive, and it reports errors from the browser, the model, or GitHub instead of hiding them. The current version is open source under the AGPL-3.0 license.</p>
+
+  <table class="measures"><tr><td>Winner</td><td>Best Use of Browserbase at WeaveHacks</td></tr><tr><td>3 ways to run it</td><td>Desktop app, command line, and MCP server</td></tr><tr><td>1 engine</td><td>Runs stored locally in SQLite</td></tr></table>
+  
+
+  <nav class="others" aria-label="Other build notes">
+    <h2 class="sc">Other build notes</h2>
+    <ol><li class="row"><div class="t-wrap"><a class="t" href="note-smartcane.html"><span class="u">SmartCane</span></a></div><span class="d sc">Dec 2024 – Oct 2025</span><span class="m sc">1 min</span></li><li class="row"><div class="t-wrap"><a class="t" href="note-saferelay.html"><span class="u">SafeRelay</span></a></div><span class="d sc">2026</span><span class="m sc">1 min</span></li><li class="row"><div class="t-wrap"><a class="t" href="note-zoovision.html"><span class="u">ZooVision</span></a></div><span class="d sc">Jul 2026</span><span class="m sc">1 min</span></li><li class="row"><div class="t-wrap"><a class="t" href="note-muscle-memory.html"><span class="u">Muscle Memory</span></a></div><span class="d sc">Aug 2026</span><span class="m sc">1 min</span></li></ol>
+  </nav>
+</main>
+
+<footer class="foot">
+  <div>
+    <a class="mail" href="mailto:hello@rishabhb.dev">hello@rishabhb.dev</a>
+  </div>
+  <ul>
+    <li><a class="sc" href="https://github.com/rishabhcli">GitHub</a></li>
+    <li><a class="sc" href="https://www.linkedin.com/in/rb-rishabh/">LinkedIn</a></li>
+    <li><a class="sc" href="resume.html">Résumé</a></li>
+  </ul>
+  <p class="end sc">Rishabh Bansal, 2026</p>
+</footer>
+</body>
+</html>

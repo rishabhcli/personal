@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Review, rishabhb.dev redesign</title>
+<style>
+@font-face { font-family: "Literata"; src: url("fonts/literata-roman.woff2") format("woff2"); font-weight: 200 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Literata"; src: url("fonts/literata-italic.woff2") format("woff2"); font-weight: 200 900; font-style: italic; font-display: swap; }
+:root {
+  --stock: #f1eada; --board: #e7ddc7; --ink: #1f1b15; --ink-2: #5c5344;
+  --brass: #8e6d2e; --brass-deep: #7a5c22; --rule: rgb(31 27 21 / 16%);
+  --serif: "Literata", "Iowan Old Style", Palatino, Georgia, serif;
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .12 0 0 0 0 .1 0 0 0 0 .07 0 0 0 .06 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
+}
+* { box-sizing: border-box; }
+html { background: var(--stock) var(--grain); color: var(--ink); }
+body { margin: 0; font: 400 18px/1.6 var(--serif); font-optical-sizing: auto; font-variant-numeric: oldstyle-nums proportional-nums; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: var(--brass); }
+a:hover { color: var(--brass-deep); }
+:focus-visible { outline: 1px solid var(--brass-deep); outline-offset: 4px; }
+.sc { font-variant-caps: all-small-caps; letter-spacing: .06em; }
+.page { max-width: 1180px; margin: 0 auto; padding: 64px clamp(20px, 6vw, 80px) 110px; }
+
+header.doc { padding-bottom: 40px; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: end; }
+header.doc h1 { margin: 0; font-weight: 300; font-size: 64px; line-height: 1; letter-spacing: -.01em; font-variation-settings: "opsz" 72; }
+header.doc p { margin: 14px 0 0; max-width: 40em; font-style: italic; color: var(--ink-2); font-size: 20px; line-height: 1.45; }
+header.doc nav { display: flex; flex-wrap: wrap; gap: 0 22px; font-size: 16px; }
+header.doc nav a { padding: 12px 0; white-space: nowrap; }
+
+section.part { padding: 48px 0 16px; border-bottom: 1px solid var(--rule); }
+section.part > h2 { margin: 0 0 22px; font-weight: 400; font-size: 34px; line-height: 1.2; }
+.lede { font-size: 21px; line-height: 1.5; max-width: 38em; margin: 0 0 22px; }
+.prose p { max-width: 38em; margin: 0 0 16px; }
+ul.list { margin: 0 0 22px; padding: 0; list-style: none; max-width: 42em; }
+ul.list li { padding: 7px 0 7px 22px; position: relative; }
+ul.list li::before { content: "\2014"; position: absolute; left: 0; color: var(--brass); }
+
+.dir { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 44px; padding: 44px 0; border-bottom: 1px solid var(--rule); }
+.dir:last-of-type { border-bottom: 0; }
+.dir h3 { margin: 0; font-weight: 400; font-size: 30px; line-height: 1.2; }
+.dir h3 .no { font-variant-caps: all-small-caps; letter-spacing: .06em; color: var(--ink-2); font-size: 18px; margin-right: .5em; }
+.dir .kind { margin: 4px 0 0; font-size: 16px; color: var(--ink-2); }
+.verdict { margin: 18px 0 18px; padding-left: 16px; border-left: 1px solid var(--brass); font-style: italic; font-size: 19px; line-height: 1.5; }
+.dir h4 { margin: 18px 0 4px; font-weight: 400; font-size: 16px; }
+.dir ul.list { margin: 0; }
+.dir ul.list li { font-size: 17px; padding: 5px 0 5px 22px; }
+.measure { margin: 18px 0 0; font-size: 15px; color: var(--ink-2); font-variant-numeric: lining-nums tabular-nums; }
+.shots { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 12px; align-items: start; background: var(--board); padding: 14px 14px 12px; }
+.shots img { display: block; width: 100%; height: auto; outline: 1px solid rgb(31 27 21 / 22%); }
+.shots figcaption { grid-column: 1 / -1; font-size: 14px; font-style: italic; color: var(--ink-2); margin-top: 4px; }
+.shots figcaption .no { font-style: normal; font-variant-caps: all-small-caps; letter-spacing: .06em; color: var(--ink); margin-right: .45em; }
+.plate { margin: 0 0 22px; background: var(--board); padding: 14px 14px 12px; }
+.plate img { display: block; width: 100%; height: auto; outline: 1px solid rgb(31 27 21 / 22%); }
+.plate figcaption { margin-top: 10px; font-size: 14px; font-style: italic; color: var(--ink-2); }
+.plate figcaption .no { font-style: normal; font-variant-caps: all-small-caps; letter-spacing: .06em; color: var(--ink); margin-right: .45em; }
+.pair { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+.tag-rebuild { color: var(--brass-deep); }
+
+table.scores { width: 100%; border-collapse: collapse; font-size: 16px; margin: 6px 0 26px; }
+table.scores th, table.scores td { text-align: left; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
+table.scores th { font-weight: 400; font-variant-caps: all-small-caps; letter-spacing: .06em; color: var(--ink-2); }
+table.scores td.n { font-variant-numeric: lining-nums tabular-nums; }
+.scroll-x { overflow-x: auto; }
+.v2 { background: transparent; }
+code { font-family: ui-monospace, Menlo, monospace; font-size: 14px; background: var(--board); padding: 1px 5px; }
+.small-note { font-size: 15px; color: var(--ink-2); font-style: italic; }
+
+@media (max-width: 860px) {
+  header.doc { grid-template-columns: minmax(0, 1fr); }
+  header.doc h1 { font-size: 46px; }
+  .dir { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  section.part > h2 { font-size: 29px; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+
+<header class="doc">
+  <div>
+    <h1>Review</h1>
+    <p>I read the six directions against the taste brief and the current site. Each one was screenshotted at 1280 and 390 pixels, then measured in the browser for line length, tap targets, and the scale of the mark against the name.</p>
+  </div>
+  <nav aria-label="Documents">
+    <a class="sc" href="index.html">Directions</a>
+    <a class="sc" href="taste-brief.html">Taste brief</a>
+    <a class="sc" href="#second-pass">Second pass</a>
+    <a class="sc" href="#third-pass">Third pass</a>
+    <a class="sc" href="#copy">Copy pass</a>
+    <a class="sc" href="#facts">Facts</a>
+  </nav>
+</header>
+
+<section class="part">
+  <h2>How each one was judged</h2>
+  <ul class="list">
+    <li>Fit to the brief: cream stock, carbon ink, one metal used sparingly, hairlines, a large still name, a short tagline, posts as a quiet list, generous margins, and motion only where it earns its place.</li>
+    <li>Against the current site: what it does well must survive, and what it does badly must not come back.</li>
+    <li>The embarrassment test: would it look wrong beside a well-printed essay?</li>
+    <li>Generic AI tells, named wherever they appeared, including in my own drafts.</li>
+    <li>Measurements: 60 to 70 characters a line at 1280, tap targets of 44 px or more on a phone, and a mark scaled to the name rather than to the page.</li>
+  </ul>
+</section>
+
+<section class="part">
+  <h2>The current site</h2>
+  <div class="pair">
+    <figure class="plate">
+      <img src="shots/before/home-1280.webp" width="1280" height="800" alt="The current rishabhb.dev homepage at 1280 pixels: a bold sans-serif name with the surname in blue, a lime callout box with a hard black shadow, and a striped color band at the bottom." />
+      <figcaption><span class="no">Plate i</span>The live homepage at 1280, captured September 22.</figcaption>
+    </figure>
+    <figure class="plate">
+      <img src="shots/before/cropped-plates.webp" width="1280" height="1200" alt="The current AnchorMesh and ZooVision plates, cropped to four by three so their own headlines are cut off at the left edge." />
+      <figcaption><span class="no">Plate ii</span>The crop: AnchorMesh’s own headline reads “ome the network.”</figcaption>
+    </figure>
+  </div>
+  <div class="prose">
+    <p>The current site is honest, and it is loud. Its copy already does the hard part, because every case study names its collaborators and closes with an evidence boundary. The design fights that copy with six saturated slabs, hard offset shadows, monospace labels in tracked capitals, a sticky header, and screenshots cropped to 4:3. The crop cuts AnchorMesh’s headline and ZooVision’s wordmark in half.</p>
+    <p>The redesign keeps the copy and the boundaries and drops everything else. It also retires the one line of copy that breaks Rishabh’s own writing rules: “Make it useful. Make the limits visible. Then test the weird part.”</p>
+  </div>
+</section>
+
+<section class="part" aria-labelledby="dirs">
+  <h2 id="dirs">The six directions</h2>
+
+  <article class="dir">
+    <div>
+      <h3><span class="no">Plate i</span>The Part After the Demo</h3>
+      <p class="kind sc">Editorial<span class="tag-rebuild">, rebuilt</span></p>
+      <p class="verdict">Rebuild. This is the safest direction, and the one most likely to sit well next to a printed essay.</p>
+      <h4 class="sc">Works</h4>
+      <ul class="list">
+        <li>The masthead is still, with a 123 px name, the Lissajous medallion, and one 28-word sentence, so it reads as a person before it reads as a portfolio.</li>
+        <li>SmartCane leads, as Rishabh ranks his own record, with exact numbers in a plain table and the boundary set directly under them.</li>
+        <li>The single plate is whole: the SmartCane paper page at its own 1077 by 1521.</li>
+      </ul>
+      <h4 class="sc">Fails</h4>
+      <ul class="list">
+        <li>The list puts dates and reading times 500 px away from their titles, which reads as a spreadsheet rather than a contents page.</li>
+        <li>Every section repeats heading, rule, and block, which is template rhythm.</li>
+        <li>The small-caps line of date and reading time above the SmartCane title is an eyebrow, the most common tell on the list.</li>
+        <li>For its first second the medallion’s trace reads as a scribble (see the crop below).</li>
+        <li>“Read the build note” is a 25 px tap target.</li>
+      </ul>
+      <p class="measure">Line median 69 characters, range 58 to 76. Smallest tap 25 px. Mark 1.11 times the name’s size.</p>
+    </div>
+    <figure class="shots">
+      <img src="shots/v1/d1-the-part-after-the-demo-1280.webp" width="1280" height="800" alt="Direction one at 1280 pixels." loading="lazy" />
+      <img src="shots/v1/d1-the-part-after-the-demo-390.webp" width="390" height="844" alt="Direction one at 390 pixels." loading="lazy" />
+      <img src="shots/v1/d1-medallion-mid-draw.webp" width="180" height="180" alt="The medallion caught mid-animation, with only part of its trace drawn." loading="lazy" style="width:110px" />
+      <figcaption><span class="no">Plate iii</span>At 1280 and 390, with the medallion 0.7 seconds into its trace.</figcaption>
+    </figure>
+  </article>
+
+  <article class="dir">
+    <div>
+      <h3><span class="no">Plate ii</span>Many Worlds</h3>
+      <p class="kind sc">Garden and grid</p>
+      <p class="verdict">Not rebuilt as a homepage. Its hanging line becomes the plate rule for every page.</p>
+      <h4 class="sc">Works</h4>
+      <ul class="list">
+        <li>This is the direct answer to the cropped images, because five plates hang at their own proportions on one brass line and the portrait paper page simply hangs taller.</li>
+        <li>The wall gives the work presence without the current site’s color slabs.</li>
+      </ul>
+      <h4 class="sc">Fails</h4>
+      <ul class="list">
+        <li>The screenshots become the headline, and the person shrinks to a caption above them.</li>
+        <li>The nav squeezes the name onto two lines at 1280, and I never meant it to.</li>
+        <li>The rosette reads as a coin or a bullseye at 84 px, because its lattice is too fine to register.</li>
+        <li>On a phone the wall collapses into a long run of dark screenshots.</li>
+      </ul>
+      <p class="measure">Line median 72 characters, range 64 to 76. Smallest tap 28 px. Mark 0.91 times the name’s size.</p>
+    </div>
+    <figure class="shots">
+      <img src="shots/v1/d2-many-worlds-1280.webp" width="1280" height="800" alt="Direction two at 1280 pixels." loading="lazy" />
+      <img src="shots/v1/d2-many-worlds-390.webp" width="390" height="844" alt="Direction two at 390 pixels." loading="lazy" />
+      <figcaption><span class="no">Plate iv</span>At 1280 and 390.</figcaption>
+    </figure>
+  </article>
+
+  <article class="dir">
+    <div>
+      <h3><span class="no">Plate iii</span>Evidence Boundary</h3>
+      <p class="kind sc">Manuscript<span class="tag-rebuild">, rebuilt</span></p>
+      <p class="verdict">Rebuild. This is the most specific idea in the set.</p>
+      <h4 class="sc">Works</h4>
+      <ul class="list">
+        <li>The About says Rishabh will not hide what is “simulated, unverified, or still broken,” and the margin answers each of those words with a real boundary from SafeRelay, ZooVision, and Muscle Memory. No template produces that, because it comes straight out of his copy.</li>
+        <li>The contents list with leaders is the quietest possible list of posts.</li>
+        <li>The italic name gives the page a voice without adding a second typeface.</li>
+      </ul>
+      <h4 class="sc">Fails</h4>
+      <ul class="list">
+        <li>The centered title page, with its mark, italic name, centered tagline, imprint, and tick rule, is book cosplay that edges toward a wedding invitation.</li>
+        <li>The wash reads as a stain, and initials in a circle are a crest cliché.</li>
+        <li>The frontispiece interrupts the flow between the contents and the text.</li>
+        <li>The long margin note stretches its grid row and leaves a gap before the last paragraph.</li>
+      </ul>
+      <p class="measure">Line median 72 characters, range 39 to 76, slightly long. Smallest tap 34 px. Mark 1.26 times the name’s size.</p>
+    </div>
+    <figure class="shots">
+      <img src="shots/v1/d3-evidence-boundary-1280.webp" width="1280" height="800" alt="Direction three at 1280 pixels." loading="lazy" />
+      <img src="shots/v1/d3-evidence-boundary-390.webp" width="390" height="844" alt="Direction three at 390 pixels." loading="lazy" />
+      <figcaption><span class="no">Plate v</span>At 1280 and 390.</figcaption>
+    </figure>
+  </article>
+
+  <article class="dir">
+    <div>
+      <h3><span class="no">Plate iv</span>Off Keyboard</h3>
+      <p class="kind sc">Split, professional and personal<span class="tag-rebuild">, rebuilt</span></p>
+      <p class="verdict">Rebuild. It is the only direction that gives the person a page of his own.</p>
+      <h4 class="sc">Works</h4>
+      <ul class="list">
+        <li>“Rishabh” and “Bansal” face each other across the gutter, which is memorable without being loud.</li>
+        <li>The temperature change is exactly the brief’s “same bones, different temperature,” with roman on stock for the work and italic on board for the person.</li>
+        <li>The split mark, with graph paper on one half and six strings on the other, is the most personal mark in the set.</li>
+        <li>The recto uses only what the site already says, including the guitar, the side quests, the privacy utilities, and Nox, so nothing is invented.</li>
+      </ul>
+      <h4 class="sc">Fails</h4>
+      <ul class="list">
+        <li>The verso runs twice as long as the recto, so the spread goes lopsided below the fold.</li>
+        <li>The right-aligned tagline breaks the brief’s ragged-right rule and reads slowly.</li>
+        <li>“Off keyboard” appears three times: in the nav, as a heading, and as the concept.</li>
+        <li>Verdigris looks cooler than brass on stock but sits well on board, so it stays here as the one test.</li>
+      </ul>
+      <p class="measure">Line median 56 characters, range 47 to 60, short. Smallest tap 25 px. Mark 1.08 times the name’s size.</p>
+    </div>
+    <figure class="shots">
+      <img src="shots/v1/d4-off-keyboard-1280.webp" width="1280" height="800" alt="Direction four at 1280 pixels." loading="lazy" />
+      <img src="shots/v1/d4-off-keyboard-390.webp" width="390" height="844" alt="Direction four at 390 pixels." loading="lazy" />
+      <figcaption><span class="no">Plate vi</span>At 1280 and 390.</figcaption>
+    </figure>
+  </article>
+
+  <article class="dir">
+    <div>
+      <h3><span class="no">Plate v</span>A New Room</h3>
+      <p class="kind sc">Almost empty</p>
+      <p class="verdict">Not rebuilt. Its restraint is borrowed by the other three.</p>
+      <h4 class="sc">Works</h4>
+      <ul class="list">
+        <li>The first screen is the calmest in the set, with the name, one sentence, and four links.</li>
+        <li>The ringed full stop carries on the current site’s “Bansal.” without announcing it.</li>
+      </ul>
+      <h4 class="sc">Fails</h4>
+      <ul class="list">
+        <li>Someone arriving from a résumé learns nothing about the work above the fold, and SmartCane is only a name in a list.</li>
+        <li>The mark is 24 px on a desktop and 12 px on a phone, which is restraint to the point of absence.</li>
+        <li>The axis at 21 percent of the width looks arbitrary rather than chosen.</li>
+      </ul>
+      <p class="measure">Line median 61 characters. Smallest tap 36 px. Mark 0.2 times the name’s size.</p>
+    </div>
+    <figure class="shots">
+      <img src="shots/v1/d5-a-new-room-1280.webp" width="1280" height="800" alt="Direction five at 1280 pixels." loading="lazy" />
+      <img src="shots/v1/d5-a-new-room-390.webp" width="390" height="844" alt="Direction five at 390 pixels." loading="lazy" />
+      <figcaption><span class="no">Plate vii</span>At 1280 and 390.</figcaption>
+    </figure>
+  </article>
+
+  <article class="dir">
+    <div>
+      <h3><span class="no">Plate vi</span>Store and Forward</h3>
+      <p class="kind sc">Denser archive</p>
+      <p class="verdict">Not rebuilt as a homepage. It becomes the full index of work behind the About page.</p>
+      <h4 class="sc">Works</h4>
+      <ul class="list">
+        <li>It is the only direction that holds all twenty entries, so it is the truest record, with tabular figures, hairline rows, and “n.d.” for Kinora.</li>
+        <li>The bezel suits the instrument panels Rishabh actually looks at.</li>
+      </ul>
+      <h4 class="sc">Fails</h4>
+      <ul class="list">
+        <li>The person disappears under the register, which fails the brief’s last test.</li>
+        <li>A dense ledger of hairlines is the broadsheet cluster the design guidance warns about, and “20 entries, 2023 to 2026” is a stat line pretending to be information.</li>
+        <li>Dates appear twice in several rows, once in the year column and again under the title.</li>
+        <li>At 88 px wide the thumbnails are too small to read, so they become texture.</li>
+      </ul>
+      <p class="measure">Line median 38 characters in the two-column About. Smallest tap 27 px on a desktop. Mark 1.21 times the name’s size.</p>
+    </div>
+    <figure class="shots">
+      <img src="shots/v1/d6-store-and-forward-1280.webp" width="1280" height="800" alt="Direction six at 1280 pixels." loading="lazy" />
+      <img src="shots/v1/d6-store-and-forward-390.webp" width="390" height="844" alt="Direction six at 390 pixels." loading="lazy" />
+      <figcaption><span class="no">Plate viii</span>At 1280 and 390.</figcaption>
+    </figure>
+  </article>
+</section>
+
+<section class="part">
+  <h2>Generic tells, including mine</h2>
+  <ul class="list">
+    <li>The whole family sits in the cream-and-serif cluster that generated design falls into by default. The brief asked for it, so the specificity has to come from the content: the boundaries as apparatus, the perfect fifth, and the full stop.</li>
+    <li>A small-caps meta line above a title is an eyebrow under another name, and Direction I had one.</li>
+    <li>Middle dots slipped into the taste brief’s own swatches before its first screenshot, and I took them out.</li>
+    <li>Direction II briefly carried a caption that described its own design, which a personal site should never do, so it was replaced with Rishabh’s own line about build notes.</li>
+    <li>The centered title page and the initials in a circle are borrowed genre furniture.</li>
+    <li>The draw-on trace risks being motion for its own sake. It survives only if it finishes before anyone has read the name.</li>
+    <li>“20 entries, 2023 to 2026” is a stat line, and it goes.</li>
+  </ul>
+</section>
+
+<section class="part">
+  <h2>The decision</h2>
+  <p class="lede">The Part After the Demo, Evidence Boundary, and Off Keyboard are rebuilt, and the other three each donate one idea.</p>
+  <ul class="list">
+    <li>From Many Worlds, the hanging plate becomes the house rule: every image whole, on board, captioned by number.</li>
+    <li>From A New Room, the first screen of every rebuild holds only the name, the mark, the sentence, and the nav.</li>
+    <li>From Store and Forward, the register becomes the full index of work, linked from the About page.</li>
+  </ul>
+  <p class="prose" style="max-width:38em">The second pass on those three covers seven checks. The name’s R hangs into the margin so its stem lines up with the text, and body lines run 60 to 70 characters. The mark is sized to the name’s ascender height, the nav stays quiet with no sticky bar, and every phone tap target is at least 44 px. Contrast is checked on both stock and board. The last check is whether each page still feels like a person.</p>
+</section>
+
+<section class="part" id="second-pass">
+  <h2>Second pass</h2>
+  <p class="lede">The three rebuilds sit beside their first versions, which stay in the folder unchanged. They were screenshotted again and measured with the same script.</p>
+  <div class="scroll-x">
+  <table class="scores">
+    <tr><th>Direction</th><th>Line median at 1280, first pass to second</th><th>Smallest phone tap</th><th>Mark against name</th></tr>
+    <tr><td>The Part After the Demo</td><td class="n">69 (58–76) to 64 (58–73)</td><td class="n">25 px to 48 px</td><td class="n">1.11 to 0.76</td></tr>
+    <tr><td>Evidence Boundary</td><td class="n">72 (39–76) to 65 (55–72)</td><td class="n">34 px to 45 px</td><td class="n">1.26 to 0.88</td></tr>
+    <tr><td>Off Keyboard</td><td class="n">56 (47–60) to 58 (52–63)</td><td class="n">25 px to 47 px</td><td class="n">1.08 to 0.93</td></tr>
+  </table>
+  </div>
+  <p class="prose" style="max-width:38em">Body ink is 14.3:1 on stock. Faded ink is 6.3:1 on stock and 5.6:1 on board. Brass never carries small text, and deep brass (5.2:1) handles hover. Verdigris measured 4.49:1 on board, just under the 4.5 floor for small text, so hovers on the recto of Off Keyboard now use a deeper verdigris at 5.4:1.</p>
+
+  <article class="dir">
+    <div>
+      <h3><span class="no">Plate ix</span>The Part After the Demo, second pass</h3>
+      <p class="kind sc">Leading direction</p>
+      <ul class="list">
+        <li>The lead note is now the first row of the list, opened, so the eyebrow is gone and the date sits on the title’s baseline.</li>
+        <li>The medallion is sized to the name’s ascender height. The name’s R hangs by 0.045 em so its stem lines up with the tagline below it.</li>
+        <li>The trace animation is gone, and the mark now holds as still as the name.</li>
+        <li>Every tap target on a phone is at least 48 px tall.</li>
+        <li>Still open: short titles leave a wide gap before their dates at 1280. That is a contents-page convention, and a narrower list would tighten it.</li>
+        <li>It still feels like a person, because the name, the perfect fifth, the one sentence, and the guitar line in the About all survive the pass.</li>
+      </ul>
+    </div>
+    <figure class="shots">
+      <img src="shots/v2/d1-the-part-after-the-demo-v2-1280.webp" width="1280" height="800" alt="Direction one, second pass, at 1280 pixels." loading="lazy" />
+      <img src="shots/v2/d1-the-part-after-the-demo-v2-390.webp" width="390" height="844" alt="Direction one, second pass, at 390 pixels." loading="lazy" />
+      <figcaption><span class="no">Plate ix</span>At 1280 and 390.</figcaption>
+    </figure>
+  </article>
+
+  <article class="dir">
+    <div>
+      <h3><span class="no">Plate x</span>Evidence Boundary, second pass</h3>
+      <p class="kind sc">Its apparatus moves to the build-note pages</p>
+      <ul class="list">
+        <li>The title page is flush left on the text axis with the seal hung in the margin, so the centered-invitation feeling is gone.</li>
+        <li>The mark is now a dagger in a ring, which makes his evidence sign his seal. It replaces the wash monogram.</li>
+        <li>The paper page is a margin figure beside the contents, captioned as coming from the first note.</li>
+        <li>The margin notes sit out of the flow, so the paragraph after them keeps its normal spacing.</li>
+        <li>Found and fixed: the running head’s grid used em units at a smaller font size and sat 70 px off the axis, so the grid now uses pixel tracks.</li>
+        <li>It is the most honest page in the set, and the italic name gives it a voice. Its risk is that no numbers appear above the fold.</li>
+      </ul>
+    </div>
+    <figure class="shots">
+      <img src="shots/v2/d3-evidence-boundary-v2-1280.webp" width="1280" height="800" alt="Direction three, second pass, at 1280 pixels." loading="lazy" />
+      <img src="shots/v2/d3-evidence-boundary-v2-390.webp" width="390" height="844" alt="Direction three, second pass, at 390 pixels." loading="lazy" />
+      <figcaption><span class="no">Plate x</span>At 1280 and 390.</figcaption>
+    </figure>
+  </article>
+
+  <article class="dir">
+    <div>
+      <h3><span class="no">Plate xi</span>Off Keyboard, second pass</h3>
+      <p class="kind sc">Kept as the personal cousin</p>
+      <ul class="list">
+        <li>Both pages share one subgrid, so the name, lede, list, and closing rows line up across the gutter, and the spread no longer goes lopsided.</li>
+        <li>The tagline is ragged right, “Off keyboard” now appears twice instead of three times, and the recto has its own list.</li>
+        <li>The line median of 58 is still slightly short, because each page is half the width. The spread trades measure for the idea.</li>
+        <li>It is the most personal page in the set, but on a phone the concept collapses into two stacked sections.</li>
+      </ul>
+    </div>
+    <figure class="shots">
+      <img src="shots/v2/d4-off-keyboard-v2-1280.webp" width="1280" height="800" alt="Direction four, second pass, at 1280 pixels." loading="lazy" />
+      <img src="shots/v2/d4-off-keyboard-v2-390.webp" width="390" height="844" alt="Direction four, second pass, at 390 pixels." loading="lazy" />
+      <figcaption><span class="no">Plate xi</span>At 1280 and 390.</figcaption>
+    </figure>
+  </article>
+
+  <h2 style="margin-top:34px">The leading direction</h2>
+  <div class="prose">
+    <p>The Part After the Demo, in its second pass, is the leading direction. It leads with the evidence, meaning SmartCane’s numbers, its paper, and its patent. It reads as a person on the first screen, and it has the fewest ways to go wrong on a phone.</p>
+    <p>From Evidence Boundary it takes the margin apparatus for the build-note pages, which is where the brief already says the apparatus belongs. From Off Keyboard it takes nothing structural, because the current site has no professional and personal split to preserve, so the personal paragraph stays in the About.</p>
+  </div>
+</section>
+
+<section class="part" id="third-pass">
+  <h2>Third pass</h2>
+  <p class="prose" style="max-width:38em">Rishabh asked for three changes: tasteful motion such as underlines that animate in, a liquid-glass top tab that follows the design of the one on optiver.com without the logo, and stronger type for his name. After the first try, he pointed out that the tab showed two layers behind the text, one opaque and one glass. He asked for a perfect long pill at half the height, one that hides on scroll down, returns on scroll up, and blends into the page at the very top.</p>
+  <ul class="list">
+    <li>The top tab is a reusable <code>&lt;glass-nav&gt;</code> component in <a href="components/glass-nav.js">components/glass-nav.js</a>. It is a long pill 48 px tall with fully round ends, centered 12 px from the top, which is half the height of the first try.</li>
+    <li>The glass is now one layer. In Chromium browsers a single SVG filter blurs what is behind the pill and bends it at the rim, using a displacement map drawn for the pill’s own size. The opaque frost layer and the white hover lens from the first try are gone.</li>
+    <li>A zoomed screenshot from Rishabh still showed a sharp band around the rim with a blurred shape inside it. The bend pulled pixels from just outside the pill, where the browser has nothing to give, so the page showed through unblurred. The bend now pulls toward the center, the way convex glass magnifies, so every pixel stays inside the pill and the glass is uniform out to the rim. Optiver’s own fix, an oversized glass layer clipped to the pill, was also tested, but Chromium drops the blur entirely in that setup.</li>
+    <li>At the very top of the page the glass, rim, and shadow fade out, so the section names sit directly on the page. Scrolling down slides the pill away, and scrolling up brings it back as glass.</li>
+    <li>When the pill leaves the top, the glass stays invisible until the pill is offscreen, so it never flashes in while sliding away.</li>
+    <li>Over the two dark screenshots, SafeRelay’s and ZooVision’s, the glass turns dark with cream text, and it switches back over the cream page.</li>
+    <li>All of the motion uses transforms, opacity, and color. During a smooth scroll in Chromium, the median frame took 8.3 ms and the slowest took 16.7 ms.</li>
+    <li>Links rest on a faint brass line, and on hover an ink line draws in from the left over about half a second, then leaves to the right. The current page’s link in the tab keeps its line.</li>
+    <li>The name moved from Literata Light to weight 640 with tighter tracking, and section and note titles moved up to match.</li>
+    <li>Safari and Firefox get the same single glass layer as a CSS blur without the bending. Their headless test engines do not draw backdrop blur at all, so the glass in those two browsers still needs a check on a real device.</li>
+  </ul>
+</section>
+
+<section class="part" id="copy">
+  <h2>Copy pass</h2>
+  <p class="prose" style="max-width:38em">After seeing the preview, Rishabh said the first-person sentences sounded written by AI, with too much rhetoric, personification, and metaphor, especially in the intro and the About. Every page was rewritten in plain language, using facts from the current site and the résumé. The plates and quotations above still show the original copy, because they record the first critique as it happened.</p>
+  <ul class="list">
+    <li>The tagline now says what he builds: “I build mobile apps, hardware prototypes, and AI tools, and many of them started as hackathon projects.”</li>
+    <li>The About now states where he studies, where he is from, the Hey, Blue! internship, SmartCane, his hackathon projects, guitar, and the languages he speaks.</li>
+    <li>The heading “I care about the part after the demo.” became “About,” and the footer question “Have a hard problem with a real edge case?” was removed.</li>
+    <li>Project descriptions follow the résumé’s plainer wording, and lines such as “radios go to sleep,” “a wall of video thumbnails,” and “Nox keeps watch” are gone.</li>
+    <li>The patent line now uses the résumé’s wording, “a U.S. provisional patent application has been filed,” which is more precise than the site’s “accepted provisional utility patent.”</li>
+    <li>Collaborators are no longer named anywhere. Where a teammate matters to the credit, the copy says “two others” or “a teammate,” and the About paragraphs mention no teamwork at all.</li>
+    <li>After the rewrite, a script checked all 163 prose sentences across the site pages. None is shorter than ten words, none is a fragment, and none uses the common slop words.</li>
+  </ul>
+</section>
+
+<section class="part" id="facts">
+  <h2>Facts to confirm before shipping</h2>
+  <p class="prose" style="max-width:38em">The pages follow the current site for facts, and the September 22 résumé where the site is out of date. The items below are the places where the sources disagree or a link is broken. None of them was settled silently.</p>
+  <ul class="list">
+    <li>Alameda Hacks: the site dates the AnchorMesh win to 2025, while the résumé lists it under 2026 and a Devpost check dates the event to January 2026. The SafeRelay note keeps the site’s “2025” until you confirm the year.</li>
+    <li>The patent: the site says “an accepted provisional utility patent,” and the résumé says “U.S. provisional patent application filed.” Since the copy pass, the pages use the résumé’s wording because it is the more precise claim.</li>
+    <li>The SmartCane paper is published by IEEE in the COSITE 2025 proceedings, which the Crossref record for DOI 10.1109/COSITE68330.2025.11414341 confirms, so the homepage, the About page, and the SmartCane note now link to it on IEEE Xplore.</li>
+    <li>Fall trials: the pages keep the site’s “all 27 simulated falls detected.” Please check that count against the paper itself before this ships, because another surface may state a different number.</li>
+    <li>The hackathon tally: the site says 6x, and the résumé says eight wins and two podium placements. The redesign states no count anywhere.</li>
+    <li>The degree string and school status now follow the résumé, “Information Sciences + Data Science + Computer Science” and a current student rather than an incoming one.</li>
+    <li>Two links are left out because they fail for visitors: the SafeRelay source on GitHub returns 404, and musclememory.space returns 401. Every other outbound link was checked and resolves.</li>
+    <li>The résumé PDF is copied byte for byte, so its embedded title still reads “(phone number removed),” and browsers show that title in the tab. A fresh export from Pages with a plain title would fix it.</li>
+  </ul>
+</section>
+
+</main>
+</body>
+</html>

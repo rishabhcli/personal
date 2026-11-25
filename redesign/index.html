@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Six directions for rishabhb.dev</title>
+<style>
+@font-face { font-family: "Literata"; src: url("fonts/literata-roman.woff2") format("woff2"); font-weight: 200 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Literata"; src: url("fonts/literata-italic.woff2") format("woff2"); font-weight: 200 900; font-style: italic; font-display: swap; }
+:root {
+  --stock: #f1eada; --board: #e7ddc7; --ink: #1f1b15; --ink-2: #5c5344;
+  --brass: #8e6d2e; --brass-deep: #7a5c22; --rule: rgb(31 27 21 / 16%);
+  --serif: "Literata", "Iowan Old Style", Palatino, Georgia, serif;
+  --edge: max(5vw, 20px);
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .12 0 0 0 0 .1 0 0 0 0 .07 0 0 0 .06 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
+}
+* { box-sizing: border-box; }
+html { background: var(--stock) var(--grain); color: var(--ink); }
+body { margin: 0; font: 400 18px/1.55 var(--serif); font-optical-sizing: auto; font-variant-numeric: oldstyle-nums proportional-nums; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: var(--brass); }
+a:hover { color: var(--brass-deep); }
+:focus-visible { outline: 1px solid var(--brass-deep); outline-offset: 4px; }
+.sc { font-variant-caps: all-small-caps; letter-spacing: .06em; }
+
+header { padding: 56px var(--edge) 34px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 30px; align-items: end; border-bottom: 1px solid var(--rule); margin: 0 var(--edge); padding-left: 0; padding-right: 0; }
+header h1 { margin: 0; font-weight: 300; font-size: clamp(40px, 5.4vw, 72px); line-height: 1.02; letter-spacing: -.01em; font-variation-settings: "opsz" 72; }
+header p { margin: 14px 0 0; max-width: 38em; font-style: italic; color: var(--ink-2); font-size: 19px; }
+header nav { display: flex; flex-wrap: wrap; gap: 0 24px; font-size: 16px; }
+header nav a { padding: 12px 0; white-space: nowrap; }
+
+.set-h { margin: 0; padding: 40px var(--edge) 0; font-weight: 400; font-size: 17px; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px 48px; padding: 26px var(--edge) 64px; }
+.dir { margin: 0; }
+.frames { display: flex; gap: 14px; align-items: flex-start; background: var(--board); padding: 16px 16px 18px; }
+.screen { position: relative; overflow: hidden; outline: 1px solid rgb(31 27 21 / 22%); background: var(--stock); flex: none; }
+.screen iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; pointer-events: none; }
+.desk { flex: 0 0 calc(76% - 7px); aspect-ratio: 1280 / 800; }
+.phone { flex: 0 0 calc(24% - 7px); aspect-ratio: 390 / 844; }
+.dir figcaption { margin-top: 14px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 20px; align-items: baseline; }
+.dir h2 { margin: 0; font-weight: 400; font-size: 25px; line-height: 1.2; }
+.dir h2 .no { font-variant-caps: all-small-caps; letter-spacing: .06em; font-size: 17px; margin-right: .5em; color: var(--ink-2); }
+.dir .kind { font-size: 15px; color: var(--ink-2); }
+.dir p { grid-column: 1 / -1; margin: 4px 0 0; font-size: 16px; line-height: 1.5; color: var(--ink); max-width: 36em; }
+.dir .open { grid-column: 1 / -1; font-size: 15px; display: flex; flex-wrap: wrap; gap: 0 18px; }
+.dir .open a { padding: 8px 0; }
+.stamp { font-style: italic; color: var(--brass-deep); }
+
+footer { margin: 0 var(--edge); padding: 22px 0 40px; border-top: 1px solid var(--rule); font-size: 15px; color: var(--ink-2); }
+
+@media (max-width: 980px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  header { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Six directions for rishabhb.dev</h1>
+    <p>Each homepage uses the same stock, ink, brass, and type, and each one is a different structure. Every preview here is the live page at 1280 and 390 pixels wide, with the leading direction first and every earlier version kept below it.</p>
+  </div>
+  <nav aria-label="Documents">
+    <a class="sc" href="taste-brief.html">Taste brief</a>
+    <a class="sc" href="review.html">Review</a>
+    <a class="sc" href="storyboard.html">Trailer</a>
+  </nav>
+</header>
+
+<h2 class="set-h sc">Third pass, the glass top tab</h2>
+<section class="grid" id="v3">
+  <figure class="dir" data-src="d1-the-part-after-the-demo-v3.html">
+    <div class="frames"><div class="screen desk"></div><div class="screen phone"></div></div>
+    <figcaption>
+      <h2><span class="no">Plate xv</span>The Part After the Demo</h2><span class="kind sc stamp">Leading direction</span>
+      <p>The sections sit in a single-layer liquid-glass pill that hides on scroll down, returns on scroll up, and blends into the page at the top. The name is set at weight 640, and link underlines draw in on hover.</p>
+      <span class="open"><a class="sc" href="d1-the-part-after-the-demo-v3.html">Open the page</a><a class="sc" href="d1-the-part-after-the-demo-v2.html">Second pass</a><a class="sc" href="components/glass-nav.js">Component</a></span>
+    </figcaption>
+  </figure>
+</section>
+
+<h2 class="set-h sc">Second pass, the strongest three</h2>
+<section class="grid" id="v2">
+  <figure class="dir" data-src="d1-the-part-after-the-demo-v2.html">
+    <div class="frames"><div class="screen desk"></div><div class="screen phone"></div></div>
+    <figcaption>
+      <h2><span class="no">Plate ix</span>The Part After the Demo</h2><span class="kind sc">Editorial</span>
+      <p>The lead note is the list’s first row, opened. The medallion is sized to the name, nothing moves, and every tap target is at least 48 px.</p>
+      <span class="open"><a class="sc" href="d1-the-part-after-the-demo-v2.html">Open the page</a><a class="sc" href="d1-the-part-after-the-demo.html">First pass</a></span>
+    </figcaption>
+  </figure>
+  <figure class="dir" data-src="d3-evidence-boundary-v2.html">
+    <div class="frames"><div class="screen desk"></div><div class="screen phone"></div></div>
+    <figcaption>
+      <h2><span class="no">Plate x</span>Evidence Boundary</h2><span class="kind sc">Manuscript</span>
+      <p>One flush-left axis, a dagger seal hung in the margin, the paper page beside the contents, and notes that no longer push the text.</p>
+      <span class="open"><a class="sc" href="d3-evidence-boundary-v2.html">Open the page</a><a class="sc" href="d3-evidence-boundary.html">First pass</a></span>
+    </figcaption>
+  </figure>
+  <figure class="dir" data-src="d4-off-keyboard-v2.html">
+    <div class="frames"><div class="screen desk"></div><div class="screen phone"></div></div>
+    <figcaption>
+      <h2><span class="no">Plate xi</span>Off Keyboard</h2><span class="kind sc">Split</span>
+      <p>Both pages share one subgrid, so name, lede, list, and closing line up across the gutter, and the right page gets a list of its own.</p>
+      <span class="open"><a class="sc" href="d4-off-keyboard-v2.html">Open the page</a><a class="sc" href="d4-off-keyboard.html">First pass</a></span>
+    </figcaption>
+  </figure>
+</section>
+
+<h2 class="set-h sc">Inner pages for the leading direction</h2>
+<section class="grid" id="inner">
+  <figure class="dir" data-src="note-smartcane.html">
+    <div class="frames"><div class="screen desk"></div><div class="screen phone"></div></div>
+    <figcaption>
+      <h2><span class="no">Plate xii</span>SmartCane, a build note</h2><span class="kind sc">Essay</span>
+      <p>The lead note as its own page. Recognition and the MIT Beaver Works origin sit in the margin, and the evidence boundary hangs beside the results it limits.</p>
+      <span class="open"><a class="sc" href="note-smartcane.html">Open the page</a><a class="sc" href="note-saferelay.html">SafeRelay</a><a class="sc" href="note-zoovision.html">ZooVision</a><a class="sc" href="note-muscle-memory.html">Muscle Memory</a><a class="sc" href="note-qagent.html">QAgent</a></span>
+    </figcaption>
+  </figure>
+  <figure class="dir" data-src="about.html">
+    <div class="frames"><div class="screen desk"></div><div class="screen phone"></div></div>
+    <figcaption>
+      <h2><span class="no">Plate xiii</span>About</h2><span class="kind sc">Person and record</span>
+      <p>The About copy, the full Hey, Blue! write-up, Lunar Coffee Labs, the earlier labs, and the rest of the build log, so nothing on the current site is lost.</p>
+      <span class="open"><a class="sc" href="about.html">Open the page</a></span>
+    </figcaption>
+  </figure>
+  <figure class="dir" data-src="resume.html">
+    <div class="frames"><div class="screen desk"></div><div class="screen phone"></div></div>
+    <figcaption>
+      <h2><span class="no">Plate xiv</span>Résumé</h2><span class="kind sc">New page</span>
+      <p>The September 22 PDF from Downloads, shown whole as two sheets on the board mat, with a download link to the unaltered file.</p>
+      <span class="open"><a class="sc" href="resume.html">Open the page</a></span>
+    </figcaption>
+  </figure>
+</section>
+
+<h2 class="set-h sc">First pass, September 22</h2>
+<section class="grid" id="v1">
+  <figure class="dir" data-src="d1-the-part-after-the-demo.html">
+    <div class="frames"><div class="screen desk"></div><div class="screen phone"></div></div>
+    <figcaption>
+      <h2><span class="no">Plate i</span>The Part After the Demo</h2><span class="kind sc">Editorial</span>
+      <p>A still masthead with the Lissajous medallion, one lead note on SmartCane, and a quiet list of the other four.</p>
+      <span class="open"><a class="sc" href="d1-the-part-after-the-demo.html">Open the page</a></span>
+    </figcaption>
+  </figure>
+  <figure class="dir" data-src="d2-many-worlds.html">
+    <div class="frames"><div class="screen desk"></div><div class="screen phone"></div></div>
+    <figcaption>
+      <h2><span class="no">Plate ii</span>Many Worlds</h2><span class="kind sc">Garden and grid</span>
+      <p>A salon hang: five plates at their own proportions, centered on one brass line, under a rosette mark.</p>
+      <span class="open"><a class="sc" href="d2-many-worlds.html">Open the page</a></span>
+    </figcaption>
+  </figure>
+  <figure class="dir" data-src="d3-evidence-boundary.html">
+    <div class="frames"><div class="screen desk"></div><div class="screen phone"></div></div>
+    <figcaption>
+      <h2><span class="no">Plate iii</span>Evidence Boundary</h2><span class="kind sc">Manuscript</span>
+      <p>A title page, a contents list with leaders, and an About text annotated in the margin by its own evidence boundaries.</p>
+      <span class="open"><a class="sc" href="d3-evidence-boundary.html">Open the page</a></span>
+    </figcaption>
+  </figure>
+  <figure class="dir" data-src="d4-off-keyboard.html">
+    <div class="frames"><div class="screen desk"></div><div class="screen phone"></div></div>
+    <figcaption>
+      <h2><span class="no">Plate iv</span>Off Keyboard</h2><span class="kind sc">Split, professional and personal</span>
+      <p>A two-page spread with the name across the gutter: the work on the verso, the guitar and side quests on the recto, in verdigris.</p>
+      <span class="open"><a class="sc" href="d4-off-keyboard.html">Open the page</a></span>
+    </figcaption>
+  </figure>
+  <figure class="dir" data-src="d5-a-new-room.html">
+    <div class="frames"><div class="screen desk"></div><div class="screen phone"></div></div>
+    <figcaption>
+      <h2><span class="no">Plate v</span>A New Room</h2><span class="kind sc">Almost empty</span>
+      <p>The name, one sentence, and a ringed full stop as the mark, with everything else below the fold.</p>
+      <span class="open"><a class="sc" href="d5-a-new-room.html">Open the page</a></span>
+    </figcaption>
+  </figure>
+  <figure class="dir" data-src="d6-store-and-forward.html">
+    <div class="frames"><div class="screen desk"></div><div class="screen phone"></div></div>
+    <figcaption>
+      <h2><span class="no">Plate vi</span>Store and Forward</h2><span class="kind sc">Denser archive</span>
+      <p>A register of all twenty entries on the current site, with small plates, an instrument bezel for the mark, and Kinora marked n.d.</p>
+      <span class="open"><a class="sc" href="d6-store-and-forward.html">Open the page</a></span>
+    </figcaption>
+  </figure>
+</section>
+
+<footer>This is a working folder. The previews are live iframes of the files beside this one.</footer>
+
+<script>
+  // Build each preview as two live iframes, scaled from their true widths so the pages lay out exactly as they do at 1280 and 390.
+  const frames = [...document.querySelectorAll(".dir")];
+  function place() {
+    for (const fig of frames) {
+      const src = fig.dataset.src;
+      const desk = fig.querySelector(".desk"), phone = fig.querySelector(".phone");
+      if (!desk.firstChild) {
+        desk.innerHTML = `<iframe src="${src}" title="${src} at 1280 pixels" loading="eager" tabindex="-1" width="1280" height="800"></iframe>`;
+        phone.innerHTML = `<iframe src="${src}" title="${src} at 390 pixels" loading="eager" tabindex="-1" width="390" height="844"></iframe>`;
+      }
+      const dw = desk.getBoundingClientRect().width, pw = phone.getBoundingClientRect().width;
+      desk.firstChild.style.transform = `scale(${dw / 1280})`;
+      phone.firstChild.style.transform = `scale(${pw / 390})`;
+    }
+  }
+  place(); addEventListener("resize", place);
+</script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Trailer and storyboard, rishabhb.dev redesign</title>
+<style>
+@font-face { font-family: "Literata"; src: url("fonts/literata-roman.woff2") format("woff2"); font-weight: 200 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Literata"; src: url("fonts/literata-italic.woff2") format("woff2"); font-weight: 200 900; font-style: italic; font-display: swap; }
+:root { --stock: #f1eada; --board: #e7ddc7; --ink: #1f1b15; --ink-2: #5c5344; --brass: #8e6d2e; --brass-deep: #7a5c22; --rule: rgb(31 27 21 / 16%);
+  --serif: "Literata", "Iowan Old Style", Palatino, Georgia, serif;
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .12 0 0 0 0 .1 0 0 0 0 .07 0 0 0 .06 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>"); }
+* { box-sizing: border-box; }
+html { background: var(--stock) var(--grain); color: var(--ink); }
+body { margin: 0; font: 400 18px/1.6 var(--serif); font-variant-numeric: oldstyle-nums proportional-nums; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: var(--brass); }
+a:hover { color: var(--brass-deep); }
+:focus-visible { outline: 1px solid var(--brass-deep); outline-offset: 4px; }
+.sc { font-variant-caps: all-small-caps; letter-spacing: .06em; }
+.page { max-width: 1180px; margin: 0 auto; padding: 64px clamp(20px, 6vw, 80px) 100px; }
+header.doc { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: end; padding-bottom: 34px; border-bottom: 1px solid var(--rule); }
+header.doc h1 { margin: 0; font-weight: 300; font-size: 64px; line-height: 1; letter-spacing: -.01em; font-variation-settings: "opsz" 72; }
+header.doc p { margin: 14px 0 0; max-width: 40em; font-style: italic; color: var(--ink-2); font-size: 20px; line-height: 1.45; }
+header.doc nav { display: flex; flex-wrap: wrap; gap: 0 22px; font-size: 16px; }
+header.doc nav a { padding: 12px 0; white-space: nowrap; }
+.film { margin: 40px 0 0; background: var(--board); padding: 18px 18px 14px; }
+.film video { display: block; width: 100%; height: auto; outline: 1px solid rgb(31 27 21 / 22%); background: var(--stock); }
+.film figcaption { margin-top: 12px; font-size: 15px; font-style: italic; color: var(--ink-2); }
+.film .no { font-style: normal; font-variant-caps: all-small-caps; letter-spacing: .06em; color: var(--ink); margin-right: .45em; }
+h2 { margin: 56px 0 16px; font-weight: 400; font-size: 30px; }
+.prose p { max-width: 40em; margin: 0 0 14px; }
+ol.shots { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+ol.shots li { display: grid; grid-template-columns: 7.5em 240px minmax(0, 1fr); gap: 24px; align-items: start; padding: 18px 0; border-bottom: 1px solid var(--rule); }
+.tc { font-variant-numeric: lining-nums tabular-nums; font-size: 16px; color: var(--ink-2); padding-top: 2px; }
+.thumb { background: var(--board); padding: 6px 6px 8px; }
+.thumb img { display: block; width: 100%; height: auto; outline: 1px solid rgb(31 27 21 / 22%); }
+ol.shots h3 { margin: 0; font-weight: 400; font-size: 21px; }
+ol.shots h3 .cap { font-variant-caps: all-small-caps; letter-spacing: .06em; font-size: 17px; color: var(--ink-2); margin-left: .5em; }
+ol.shots p { margin: 6px 0 0; font-size: 16px; line-height: 1.5; max-width: 40em; }
+code { font-family: ui-monospace, Menlo, monospace; font-size: 14px; background: var(--board); padding: 1px 5px; }
+@media (max-width: 820px) {
+  header.doc { grid-template-columns: minmax(0, 1fr); }
+  header.doc h1 { font-size: 46px; }
+  ol.shots li { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="doc">
+    <div>
+      <h1>Trailer</h1>
+      <p>This is a 63-second folio of the iterations, set in the same stock, ink, and type as the site. Every shot is a plate on the page, and every change of shot is a slow dissolve.</p>
+    </div>
+    <nav aria-label="Documents">
+      <a class="sc" href="index.html">Directions</a>
+      <a class="sc" href="review.html">Review</a>
+      <a class="sc" href="trailer.html">Live timeline</a>
+    </nav>
+  </header>
+
+  <figure class="film">
+    <video src="trailer/trailer.mp4" poster="trailer/poster.jpg" width="1920" height="1080" controls preload="metadata" playsinline></video>
+    <figcaption><span class="no">Plate i</span>The recorded trailer: 1920 by 1080, 30 frames a second, 63 seconds, H.264, silent.</figcaption>
+  </figure>
+
+  <h2>How it was made</h2>
+  <div class="prose">
+    <p><a href="trailer.html">trailer.html</a> is the source. It is a timeline of twelve scenes with fixed start and end times, and it plays in real time in any browser. With <code>?capture</code> it exposes <code>render(t)</code>, so a recorder can step it one frame at a time and get the same result every run. The stills are real screenshots of the pages in this folder, captured at 1.5 times their size so type stays sharp at 1080p.</p>
+    <p>To re-record from the repository root, run <code>node redesign/trailer/record.mjs 30 /tmp/frames</code>, then encode with the ffmpeg line at the top of that file. The film is silent on purpose, because any music would need a license and a separate decision from you.</p>
+  </div>
+
+  <h2>Shot list</h2>
+  <ol class="shots">
+    <li><span class="tc">0:00.0 – 0:04.8</span><span class="thumb"><img src="trailer/thumbs/title.webp" width="640" height="360" alt="Title card with the mark, the name, and a small-caps line." /></span><div><h3>Title</h3><p>The mark, “Rishabh Bansal” in Literata Light, and the small-caps line “Six directions for rishabhb.dev”. It fades up from the stock over 1.4 seconds and holds.</p></div></li>
+    <li><span class="tc">0:03.8 – 0:12.4</span><span class="thumb"><img src="trailer/thumbs/home.webp" width="640" height="360" alt="The leading homepage as a plate." /></span><div><h3>The leading homepage <span class="cap">The Part After the Demo</span></h3><p>This is the hold on the strongest homepage, with a 2.5 percent push over eight seconds and nothing else moving. The caption reads “third pass, the leading direction.”</p></div></li>
+    <li><span class="tc">0:11.2 – 0:16.6</span><span class="thumb"><img src="trailer/thumbs/d1.webp" width="640" height="360" alt="Direction one, first pass." /></span><div><h3>Plate i <span class="cap">The Part After the Demo</span></h3><p>A 1.2-second dissolve to the first pass of the same direction, with a slight drift down the page, captioned “editorial.”</p></div></li>
+    <li><span class="tc">0:15.4 – 0:20.8</span><span class="thumb"><img src="trailer/thumbs/d2.webp" width="640" height="360" alt="Direction two, the salon hang." /></span><div><h3>Plate ii <span class="cap">Many Worlds</span></h3><p>The page drifts down to the wall, so the plates arrive on their brass line during the shot.</p></div></li>
+    <li><span class="tc">0:19.6 – 0:25.0</span><span class="thumb"><img src="trailer/thumbs/d3.webp" width="640" height="360" alt="Direction three, the manuscript." /></span><div><h3>Plate iii <span class="cap">Evidence Boundary</span></h3><p>The title page, followed by the first line of the contents, captioned “manuscript.”</p></div></li>
+    <li><span class="tc">0:23.8 – 0:29.2</span><span class="thumb"><img src="trailer/thumbs/d4.webp" width="640" height="360" alt="Direction four, the spread." /></span><div><h3>Plate iv <span class="cap">Off Keyboard</span></h3><p>The spread holds with “Rishabh” and “Bansal” facing across the gutter, captioned “professional and personal.”</p></div></li>
+    <li><span class="tc">0:28.0 – 0:33.4</span><span class="thumb"><img src="trailer/thumbs/d5.webp" width="640" height="360" alt="Direction five, almost empty." /></span><div><h3>Plate v <span class="cap">A New Room</span></h3><p>This is the only direction held completely still, because stillness is its point.</p></div></li>
+    <li><span class="tc">0:32.2 – 0:37.6</span><span class="thumb"><img src="trailer/thumbs/d6.webp" width="640" height="360" alt="Direction six, the register." /></span><div><h3>Plate vi <span class="cap">Store and Forward</span></h3><p>The longest drift in the film runs down the register, a fifth of the page, so the density reads as depth.</p></div></li>
+    <li><span class="tc">0:36.4 – 0:46.0</span><span class="thumb"><img src="trailer/thumbs/note.webp" width="640" height="360" alt="The SmartCane build note, mid-scroll." /></span><div><h3>One inner page <span class="cap">SmartCane</span></h3><p>A slow read down the SmartCane build note takes it from the title past the Beaver Works margin note to the paper plate. The scroll starts after the dissolve settles and ends before the next one begins.</p></div></li>
+    <li><span class="tc">0:44.8 – 0:51.6</span><span class="thumb"><img src="trailer/thumbs/pair.webp" width="640" height="360" alt="Two cousins side by side." /></span><div><h3>Two cousins <span class="cap">side by side</span></h3><p>The Part After the Demo and Evidence Boundary sit side by side as two plates, captioned “one leads with the evidence, and one annotates it.”</p></div></li>
+    <li><span class="tc">0:50.4 – 0:59.4</span><span class="thumb"><img src="trailer/thumbs/rest.webp" width="640" height="360" alt="The leading homepage again, at rest." /></span><div><h3>Rest <span class="cap">The Part After the Demo</span></h3><p>The film returns to the final homepage and holds for eight seconds without moving, then fades out over 1.6 seconds.</p></div></li>
+    <li><span class="tc">0:58.2 – 1:03.0</span><span class="thumb"><img src="trailer/thumbs/end.webp" width="640" height="360" alt="End card with the mark and the domain." /></span><div><h3>End</h3><p>The mark and “rishabhb.dev” in small caps, fading back to bare stock.</p></div></li>
+  </ol>
+</main>
+</body>
+</html>

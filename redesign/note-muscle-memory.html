@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Muscle Memory, a build note by Rishabh Bansal</title>
+<meta name="description" content="Muscle Memory trains a simulated household robot to carry medicine through changing apartments, and a new version replaces the old one only after it passes safety tests." />
+<link rel="stylesheet" href="inner.css" />
+<script src="components/glass-nav.js?v=5" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the note</a>
+<glass-nav label="Primary">
+  <a href="home.html#notes">Build notes</a>
+  <a href="about.html">About</a>
+  <a href="resume.html">Résumé</a>
+  <a href="mailto:hello@rishabhb.dev">Email</a>
+</glass-nav>
+
+<main id="main" class="g note">
+  <header class="note-head">
+    <p class="byline sc"><a href="home.html">Rishabh Bansal</a></p>
+    <h1>Muscle Memory</h1>
+    <p class="dek">Muscle Memory trains a simulated household robot to carry medicine through changing apartments, and a new version replaces the old one only after it passes safety tests.</p>
+    <p class="meta sc"><span>August 2026</span><span>One-minute read</span></p>
+  </header>
+  <aside class="side recog" aria-label="Recognition">
+    <ul><li>2nd place, Best Use of Guild.ai</li></ul>
+    <ul class="out"><li><a class="sc" href="https://github.com/Developer668/MuscleMemory">Source</a></li></ul>
+  </aside>
+
+  <p class="body first">I led the integration work, which included generating the test apartments, recording every practice run, storing past runs in FalkorDB, adding the Guild.ai review step, and building the live simulator on the website. I wrote 37 of the 40 commits in the repository.</p>
+  
+  <p class="body">The robot, MM-01, carries a medicine pouch through apartments in the MuJoCo simulator that change between runs. A fixed controller handles balance and walking, and the learned policy only chooses the speed, the turning rate, and when to stop. LaserData records sensor data 20 times a second, and FalkorDB links each failure to the apartment and policy version where it happened.</p><figure class="plate"><img src="../assets/portfolio/muscle-memory.webp" width="1200" height="817" alt="The Muscle Memory household simulator with MM-01, a live evaluation panel, and world controls." /><figcaption><span class="no">Plate i</span>The simulator shows MM-01 in an apartment, with the live test results in a panel beside it.</figcaption></figure><p class="body">A new policy has to succeed at least 80% of the time across 20 test apartments, with no falls, few collisions, enough distance from obstacles, and a clear improvement over the current policy. A teammate and I built Muscle Memory during a 4.5-hour live build at the Memory Meets Motion hackathon.<sup class="m">†</sup></p><aside class="side boundary" aria-label="Evidence boundary"><p><b>†</b>Our best policy raised the success rate in development from 25% to 66.7%, but it fell twice, so it was never tested on the held-out apartments. None of the trained policies have passed the safety tests yet.</p></aside>
+
+  <table class="measures"><tr><td>2nd place</td><td>Best Use of Guild.ai</td></tr><tr><td>37 of 40</td><td>Commits I wrote</td></tr><tr><td>4.5 hours</td><td>Live build window</td></tr></table>
+  
+
+  <nav class="others" aria-label="Other build notes">
+    <h2 class="sc">Other build notes</h2>
+    <ol><li class="row"><div class="t-wrap"><a class="t" href="note-smartcane.html"><span class="u">SmartCane</span></a></div><span class="d sc">Dec 2024 – Oct 2025</span><span class="m sc">1 min</span></li><li class="row"><div class="t-wrap"><a class="t" href="note-saferelay.html"><span class="u">SafeRelay</span></a></div><span class="d sc">2026</span><span class="m sc">1 min</span></li><li class="row"><div class="t-wrap"><a class="t" href="note-zoovision.html"><span class="u">ZooVision</span></a></div><span class="d sc">Jul 2026</span><span class="m sc">1 min</span></li><li class="row"><div class="t-wrap"><a class="t" href="note-qagent.html"><span class="u">QAgent</span></a></div><span class="d sc">2026</span><span class="m sc">1 min</span></li></ol>
+  </nav>
+</main>
+
+<footer class="foot">
+  <div>
+    <a class="mail" href="mailto:hello@rishabhb.dev">hello@rishabhb.dev</a>
+  </div>
+  <ul>
+    <li><a class="sc" href="https://github.com/rishabhcli">GitHub</a></li>
+    <li><a class="sc" href="https://www.linkedin.com/in/rb-rishabh/">LinkedIn</a></li>
+    <li><a class="sc" href="resume.html">Résumé</a></li>
+  </ul>
+  <p class="end sc">Rishabh Bansal, 2026</p>
+</footer>
+</body>
+</html>

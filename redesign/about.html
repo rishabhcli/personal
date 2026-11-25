@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>About, Rishabh Bansal</title>
+<meta name="description" content="Rishabh Bansal studies Information Sciences + Data Science + Computer Science at the University of Illinois Urbana-Champaign and builds mobile apps, hardware prototypes, and AI tools." />
+<link rel="stylesheet" href="inner.css" />
+<script src="components/glass-nav.js?v=5" defer></script>
+<style>
+  .job { margin: 0 0 8px; }
+  .job h3 { margin: 0; font-weight: 400; font-size: 25px; line-height: 1.25; }
+  .job .when { display: block; margin-top: 4px; font-size: 16px; color: var(--ink-2); }
+  .job .outcome { margin: 14px 0 18px; font-size: 21px; line-height: 1.45; max-width: 30em; }
+  .run-in { font-variant-caps: all-small-caps; letter-spacing: .06em; font-style: normal; margin-right: .3em; }
+  .sec { margin-top: 84px; }
+  .sec-intro { margin: 0 0 18px; color: var(--ink-2); font-size: 17px; max-width: 34em; }
+  .row .rec { grid-column: 1 / -1; margin: -6px 0 4px; font-size: 15px; font-style: italic; color: var(--ink-2); }
+  .row .src { grid-column: 1 / -1; margin: 0 0 12px; font-size: 15px; }
+  .row .src a { display: inline-block; padding: 12px 0; }
+  .labs .row { grid-template-columns: 5.2em minmax(0, 1fr); }
+  .labs .row .yr { font-size: 15px; color: var(--ink-2); font-variant-numeric: lining-nums tabular-nums; padding-top: 14px; }
+  .labs .row h3 { margin: 0; padding: 10px 0 0; font-weight: 400; font-size: 21px; }
+  .labs .row p { grid-column: 2; margin: 2px 0 14px; font-size: 16px; color: var(--ink-2); }
+  .nd { font-style: italic; }
+  @media (max-width: 600px) {
+    .labs .row { grid-template-columns: minmax(0, 1fr); }
+    .labs .row .yr { padding-top: 12px; }
+    .labs .row h3 { padding-top: 0; }
+    .labs .row p { grid-column: 1; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<glass-nav label="Primary">
+  <a href="home.html#notes">Build notes</a>
+  <a href="about.html" aria-current="page">About</a>
+  <a href="resume.html">Résumé</a>
+  <a href="mailto:hello@rishabhb.dev">Email</a>
+</glass-nav>
+
+<main id="main" class="g note">
+  <header class="note-head wide">
+    <p class="byline sc"><a href="home.html">Rishabh Bansal</a></p>
+    <h1>About</h1>
+  </header>
+
+  <p class="body">I study Information Sciences + Data Science + Computer Science at the University of Illinois Urbana-Champaign, where I am in the Class of 2030. I am from Fremont, California, and I graduated from American High School in 2026.</p>
+  <p class="body">In high school, I worked on SmartCane, an assistive cane that detects obstacles and falls. It won first place at the Alameda County Science and Engineering Fair and at Stem4All, and <a href="https://ieeexplore.ieee.org/document/11414341">a paper about it</a> was published in the COSITE 2025 proceedings on IEEE Xplore.</p>
+  <p class="body">Most of my other projects started at hackathons, including SafeRelay, ZooVision, Muscle Memory, and QAgent, and each of them has its own build note on this site.</p>
+  <p class="body">Outside of school and projects, I have been playing guitar for five years. I also speak English and Spanish, and I received the California Seal of Biliteracy.</p>
+
+  <section class="sec" aria-labelledby="exp">
+    <h2 class="section-h sc" id="exp">Experience</h2>
+    <div class="job">
+      <h3>Software Engineer Intern, Hey, Blue!</h3>
+      <span class="when sc">July 2024 – September 2025</span>
+      <p class="outcome">Hey, Blue! connects police officers with people in their communities, and the platform reported more than 500 of these connections across 14 states.</p>
+      <p class="body"><span class="run-in">Product and data.</span>I moved the connection data into a live map built on Supabase, added announcements that expand when tapped, and improved app links and QR code sign-up so people reached the right screen in the mobile app.</p>
+      <p class="body"><span class="run-in">Trust and safety.</span>I added required phone verification for purchases, estimated what the text messages would cost to send, added clear labels for unverified accounts, and helped limit profile photos to ones taken live with the front camera.</p>
+      <p class="body"><span class="run-in">iOS releases.</span>I fixed a crash in the mobile app, set up app permissions and associated domains, handled code signing and App Store distribution, and wrote the team’s release guide for Xcode, CocoaPods, EAS, TestFlight, and the App Store.</p>
+    </div>
+    <div class="job" style="margin-top:40px">
+      <h3>AI Creator, Lunar Coffee Labs</h3>
+      <span class="when sc">September – December 2023</span>
+      <p class="body" style="margin-top:14px">For 16 weeks in a row, I made brand campaign content for Lunar Coffee Labs, including both the copy and the images, using Midjourney and DALL-E.</p>
+    </div>
+  </section>
+
+  <section class="sec labs" aria-labelledby="labs">
+    <h2 class="section-h sc" id="labs">Earlier programs</h2>
+    <ol class="rows">
+      <li class="row"><span class="yr">2025</span><h3>UC Berkeley Summer Springboard</h3><p>In the data science program, I built an email spam classifier using a recurrent neural network.</p></li>
+      <li class="row"><span class="yr">2025</span><h3>Bay Area Cyber League</h3><p>I completed coursework and a competition in ethical hacking, penetration testing, encryption, web application security, and network analysis with Wireshark.</p></li>
+      <li class="row"><span class="yr">2024</span><h3>Inspirit AI</h3><p>In the AI program, I built a model in Python that detects exoplanets from scientific data.</p></li>
+      <li class="row"><span class="yr">2023–24</span><h3>MIT Beaver Works</h3><p>In the assistive technology program, I designed and prototyped a device for a community member with a disability, and that work led to SmartCane.</p></li>
+    </ol>
+  </section>
+
+  <section class="sec" aria-labelledby="log">
+    <h2 class="section-h sc" id="log">Other projects</h2>
+    <ol class="rows">
+      <li class="row"><div class="t-wrap"><span class="t" style="display:block;padding:11px 0 2px;font-size:21px">FairValue</span></div><span class="d sc">2026</span><span class="m sc"></span><p class="rec">1st place, Cognee AI-Memory Hackathon</p><p class="dek">With a teammate, I built a multiplayer game where players join with a QR code and guess whether home listings are overpriced or underpriced while the odds update live.</p><p class="src"><a class="sc" href="https://github.com/seanchiuai/FairValue">Source</a></p></li>
+      <li class="row"><div class="t-wrap"><span class="t" style="display:block;padding:11px 0 2px;font-size:21px">MasterBuild</span></div><span class="d sc">2026</span><span class="m sc"></span><p class="rec">Best Use of InsForge</p><p class="dek">I built a system of six AI agents that research a product idea online and turn it into a build plan with sources.</p></li>
+      <li class="row"><div class="t-wrap"><span class="t" style="display:block;padding:11px 0 2px;font-size:21px">Mnemo</span></div><span class="d sc">2026</span><span class="m sc"></span><p class="rec">Submitted to the Supermemory Localhost hackathon, with no award</p><p class="dek">I built a macOS memory app in Swift that opens from the notch at the top of the screen and runs its AI models locally with Ollama.</p></li>
+      <li class="row"><div class="t-wrap"><span class="t" style="display:block;padding:11px 0 2px;font-size:21px">FlowPR</span></div><span class="d sc">2026</span><span class="m sc"></span><p class="rec">Finalist</p><p class="dek">I built FlowPR on top of QAgent’s repair process, and it opens a pull request only after the broken browser flow passes again.</p><p class="src"><a class="sc" href="https://github.com/rishabhcli/FlowPR">Source</a></p></li>
+      <li class="row"><div class="t-wrap"><span class="t" style="display:block;padding:11px 0 2px;font-size:21px">ImmiFile</span></div><span class="d sc">2026</span><span class="m sc"></span><p class="dek">I built a browser agent for immigration forms that redacts personal information, pauses for a person to review sensitive steps, and saves profile details for forms that repeat.</p><p class="src"><a class="sc" href="https://github.com/rishabhcli/immi-file">Source</a></p></li>
+      <li class="row"><div class="t-wrap"><span class="t" style="display:block;padding:11px 0 2px;font-size:21px">RePro</span></div><span class="d sc">2026</span><span class="m sc"></span><p class="dek">I built an agent that takes a failure from a live app, reproduces it in a sandbox, writes a fix, runs tests, and opens a pull request with the evidence attached.</p><p class="src"><a class="sc" href="https://github.com/rishabhcli/zerotoagent">Source</a></p></li>
+      <li class="row"><div class="t-wrap"><span class="t" style="display:block;padding:11px 0 2px;font-size:21px">Kinora</span></div><span class="d sc nd">n.d.</span><span class="m sc"></span><p class="rec">Submitted and deployed for the Qwen hackathon, with no award</p><p class="dek">With a teammate, I built a reader that turns a chapter of a book into a series of AI-generated video clips while keeping the characters and settings consistent.</p><p class="src"><a class="sc" href="https://github.com/rishabhcli/kinora">Source</a></p></li>
+      <li class="row"><div class="t-wrap"><span class="t" style="display:block;padding:11px 0 2px;font-size:21px">FreeYT + Navio</span></div><span class="d sc">2026</span><span class="m sc"></span><p class="dek">I made two Safari extensions: FreeYT plays YouTube videos through no-cookie embeds, and Navio opens Google Maps links in Apple Maps without collecting any data.</p><p class="src"><a class="sc" href="https://github.com/rishabhcli/FreeYT">Source</a></p></li>
+      <li class="row"><div class="t-wrap"><span class="t" style="display:block;padding:11px 0 2px;font-size:21px">Small tools</span></div><span class="d sc">Ongoing</span><span class="m sc"></span><p class="dek">I also make browser experiments, market-data tools, native utilities, and deployment scripts, and most of them are on GitHub.</p><p class="src"><a class="sc" href="https://github.com/rishabhcli">GitHub</a></p></li>
+    </ol>
+  </section>
+</main>
+
+<footer class="foot">
+  <div>
+    <a class="mail" href="mailto:hello@rishabhb.dev">hello@rishabhb.dev</a>
+  </div>
+  <ul>
+    <li><a class="sc" href="https://github.com/rishabhcli">GitHub</a></li>
+    <li><a class="sc" href="https://www.linkedin.com/in/rb-rishabh/">LinkedIn</a></li>
+    <li><a class="sc" href="resume.html">Résumé</a></li>
+  </ul>
+  <p class="end sc">Rishabh Bansal, 2026</p>
+</footer>
+</body>
+</html>

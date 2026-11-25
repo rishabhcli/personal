@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Rishabh Bansal</title>
+<meta name="description" content="Rishabh Bansal builds mobile apps, hardware prototypes, and AI tools, and studies at the University of Illinois Urbana-Champaign." />
+<style>
+/* Direction 1, second pass. The lead note is the first row of the list, opened; the medallion is sized to the name; nothing moves. */
+@font-face { font-family: "Literata"; src: url("fonts/literata-roman.woff2") format("woff2"); font-weight: 200 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Literata"; src: url("fonts/literata-italic.woff2") format("woff2"); font-weight: 200 900; font-style: italic; font-display: swap; }
+:root {
+  --stock: #f1eada; --board: #e7ddc7; --ink: #1f1b15; --ink-2: #5c5344;
+  --brass: #8e6d2e; --brass-deep: #7a5c22; --rule: rgb(31 27 21 / 16%);
+  --serif: "Literata", "Iowan Old Style", Palatino, Georgia, serif;
+  --edge: max(6vw, 22px);
+  --name: clamp(58px, 9.6vw, 128px);
+  --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .12 0 0 0 0 .1 0 0 0 0 .07 0 0 0 .06 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
+}
+* { box-sizing: border-box; }
+html { background: var(--stock) var(--grain); color: var(--ink); }
+body { margin: 0; font: 400 19px/1.6 var(--serif); font-optical-sizing: auto; font-variant-numeric: oldstyle-nums proportional-nums; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: var(--brass); }
+a:hover { color: var(--brass-deep); }
+:focus-visible { outline: 1px solid var(--brass-deep); outline-offset: 4px; }
+.sc { font-variant-caps: all-small-caps; letter-spacing: .06em; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: var(--edge); top: 12px; background: var(--stock); padding: 12px 14px; min-height: 44px; }
+
+.top { display: flex; justify-content: space-between; align-items: center; padding: 16px var(--edge) 0; font-size: 16px; }
+.top .where { color: var(--ink-2); }
+.top nav { display: flex; gap: 30px; }
+.top nav a { display: inline-block; text-decoration: none; padding: 12px 0; min-height: 44px; white-space: nowrap; }
+.top nav a:hover { text-decoration: underline; text-decoration-color: var(--brass); }
+
+/* The mast: the medallion is as tall as the name's ascenders, so the two read as one line. */
+.mast { display: grid; grid-template-columns: calc(var(--name) * .76) minmax(0, 1fr); column-gap: calc(var(--name) * .26); align-items: center; padding: 96px var(--edge) 0; }
+.medal { width: calc(var(--name) * .76); height: calc(var(--name) * .76); display: block; }
+.mast h1 { margin: 0 0 0 -.045em; font-weight: 300; font-size: var(--name); line-height: .95; letter-spacing: -.012em; font-variation-settings: "opsz" 72; }
+.mast .tag { grid-column: 2; margin: 28px 0 0; max-width: 28em; font-style: italic; font-size: 25px; line-height: 1.42; }
+.mast .dateline { grid-column: 2; margin: 16px 0 0; font-size: 16px; color: var(--ink-2); }
+
+.notes { padding: 104px var(--edge) 0; }
+.notes-in { max-width: 1060px; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) 10.5em 4.2em; column-gap: 24px; align-items: baseline; border-top: 1px solid var(--rule); }
+.row:last-child { border-bottom: 1px solid var(--rule); }
+.row h2, .row h3 { margin: 0; font-weight: 400; line-height: 1.2; }
+.row a.t { display: block; padding: 14px 0 6px; text-decoration: none; min-height: 44px; }
+.row a.t:hover { text-decoration: underline; text-decoration-color: var(--brass); text-decoration-thickness: 1px; }
+.row .d, .row .m { font-size: 16px; color: var(--ink-2); }
+.row .m { text-align: right; }
+.row .dek { grid-column: 1; margin: 0 0 20px; font-style: italic; font-size: 17px; line-height: 1.45; color: var(--ink-2); max-width: 36em; }
+.row h3 { font-size: 25px; }
+
+/* The first row, opened. */
+.row.open h2 { font-size: 42px; font-variation-settings: "opsz" 60; }
+.row.open a.t { padding-top: 22px; }
+.opened { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); column-gap: 64px; align-items: start; padding: 4px 0 40px; }
+.opened .dek2 { margin: 0; font-size: 23px; line-height: 1.45; max-width: 30em; }
+.opened p.body { margin: 20px 0 0; max-width: 34em; }
+.measures { margin: 26px 0 0; max-width: 34em; width: 100%; border-collapse: collapse; font-size: 17px; }
+.measures td { padding: 9px 0; border-top: 1px solid var(--rule); vertical-align: baseline; }
+.measures tr:last-child td { border-bottom: 1px solid var(--rule); }
+.measures td:first-child { width: 9em; font-variant-numeric: lining-nums tabular-nums; }
+.boundary { margin: 24px 0 0; max-width: 32em; padding-left: 20px; position: relative; font-style: italic; font-size: 17px; line-height: 1.5; color: var(--ink-2); }
+.boundary::before { content: "\2020"; position: absolute; left: 0; top: -1px; font-style: normal; color: var(--brass); }
+.more { margin: 18px 0 0; font-size: 17px; }
+.more a { display: inline-block; padding: 11px 0; }
+
+.plate { margin: 6px 0 0; background: var(--board); padding: 16px 16px 12px; }
+.plate img { display: block; width: 100%; height: auto; outline: 1px solid rgb(31 27 21 / 22%); }
+.plate figcaption { margin-top: 11px; font-size: 15px; line-height: 1.45; font-style: italic; color: var(--ink-2); }
+.plate .no { font-style: normal; font-variant-caps: all-small-caps; letter-spacing: .06em; color: var(--ink); margin-right: .45em; }
+
+.about { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 72px; padding: 112px var(--edge) 0; max-width: calc(1060px + 2 * var(--edge)); }
+.about h2 { margin: 0; font-weight: 400; font-size: 34px; line-height: 1.18; max-width: 10em; }
+.about .copy p { margin: 0 0 18px; max-width: 34em; }
+
+footer { margin: 96px var(--edge) 0; padding: 30px 0 44px; border-top: 1px solid var(--rule); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 48px; align-items: end; }
+footer .ask { margin: 0; font-style: italic; font-size: 23px; line-height: 1.4; }
+footer .mail { display: inline-block; margin-top: 6px; font-size: 30px; padding: 4px 0; }
+footer ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 28px; font-size: 16px; }
+footer ul a { display: inline-block; padding: 12px 0; }
+footer .end { grid-column: 1 / -1; margin: 10px 0 0; font-size: 15px; color: var(--ink-2); }
+
+@media (max-width: 900px) {
+  .opened { grid-template-columns: minmax(0, 1fr); row-gap: 30px; }
+  .opened .plate { max-width: 420px; }
+  .about { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  footer { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  body { font-size: 18px; }
+  .top { padding-top: 6px; }
+  .top .where { display: none; }
+  .top nav { gap: 10px; width: 100%; justify-content: space-between; }
+  .top .mail-long { display: none; }
+  .mast { grid-template-columns: minmax(0, 1fr); padding-top: 40px; }
+  .medal { width: 64px; height: 64px; margin-bottom: 22px; }
+  .mast h1 { line-height: .98; }
+  .mast .tag, .mast .dateline { grid-column: 1; }
+  .mast .tag { font-size: 21px; margin-top: 20px; }
+  .notes { padding-top: 64px; }
+  .row { grid-template-columns: minmax(0, 1fr) auto; column-gap: 14px; }
+  .row .t-wrap { grid-column: 1 / -1; }
+  .row .d { grid-column: 1; }
+  .row .m { grid-column: 2; }
+  .row .dek { grid-column: 1 / -1; margin-top: 4px; }
+  .row.open h2 { font-size: 36px; }
+  .opened { padding-top: 14px; }
+  .opened .dek2 { font-size: 21px; }
+  .about { padding-top: 80px; }
+  footer .mail { font-size: 25px; }
+}
+@media (min-width: 601px) { .top .mail-short { display: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#notes">Skip to the build notes</a>
+
+<header class="top">
+  <span class="where sc">Fremont, California</span>
+  <nav aria-label="Primary">
+    <a class="sc" href="#notes">Build notes</a>
+    <a class="sc" href="about.html">About</a>
+    <a class="sc" href="resume.html">Résumé</a>
+    <a class="sc mail-long" href="mailto:hello@rishabhb.dev">hello@rishabhb.dev</a>
+    <a class="sc mail-short" href="mailto:hello@rishabhb.dev">Email</a>
+  </nav>
+</header>
+
+<section class="mast" aria-labelledby="name">
+  <svg class="medal" viewBox="0 0 100 100" role="img" aria-label="Mark: a Lissajous figure at three to two, the ratio of a perfect fifth">
+    <circle cx="50" cy="50" r="47" fill="none" stroke="#1f1b15" stroke-width=".6" />
+    <path d="M80.0 50.0L79.9 51.6L79.6 53.1L79.2 54.7L78.5 56.2L77.7 57.8L76.7 59.3L75.6 60.8L74.3 62.2L72.8 63.6L71.2 65.0L69.5 66.3L67.6 67.6L65.7 68.9L63.6 70.1L61.5 71.2L59.3 72.3L57.0 73.3L54.7 74.3L52.4 75.2L50.0 76.0L47.6 76.7L45.3 77.4L43.0 78.0L40.7 78.5L38.5 79.0L36.4 79.3L34.3 79.6L32.4 79.8L30.5 80.0L28.8 80.0L27.2 80.0L25.7 79.8L24.4 79.6L23.3 79.3L22.3 79.0L21.5 78.5L20.8 78.0L20.4 77.4L20.1 76.7L20.0 76.0L20.1 75.2L20.4 74.3L20.8 73.3L21.5 72.3L22.3 71.2L23.3 70.1L24.4 68.9L25.7 67.6L27.2 66.3L28.8 65.0L30.5 63.6L32.4 62.2L34.3 60.8L36.4 59.3L38.5 57.8L40.7 56.2L43.0 54.7L45.3 53.1L47.6 51.6L50.0 50.0L52.4 48.4L54.7 46.9L57.0 45.3L59.3 43.8L61.5 42.2L63.6 40.7L65.7 39.2L67.6 37.8L69.5 36.4L71.2 35.0L72.8 33.7L74.3 32.4L75.6 31.1L76.7 29.9L77.7 28.8L78.5 27.7L79.2 26.7L79.6 25.7L79.9 24.8L80.0 24.0L79.9 23.3L79.6 22.6L79.2 22.0L78.5 21.5L77.7 21.0L76.7 20.7L75.6 20.4L74.3 20.2L72.8 20.0L71.2 20.0L69.5 20.0L67.6 20.2L65.7 20.4L63.6 20.7L61.5 21.0L59.3 21.5L57.0 22.0L54.7 22.6L52.4 23.3L50.0 24.0L47.6 24.8L45.3 25.7L43.0 26.7L40.7 27.7L38.5 28.8L36.4 29.9L34.3 31.1L32.4 32.4L30.5 33.7L28.8 35.0L27.2 36.4L25.7 37.8L24.4 39.2L23.3 40.7L22.3 42.2L21.5 43.8L20.8 45.3L20.4 46.9L20.1 48.4L20.0 50.0L20.1 51.6L20.4 53.1L20.8 54.7L21.5 56.2L22.3 57.8L23.3 59.3L24.4 60.8L25.7 62.2L27.2 63.6L28.8 65.0L30.5 66.3L32.4 67.6L34.3 68.9L36.4 70.1L38.5 71.2L40.7 72.3L43.0 73.3L45.3 74.3L47.6 75.2L50.0 76.0L52.4 76.7L54.7 77.4L57.0 78.0L59.3 78.5L61.5 79.0L63.6 79.3L65.7 79.6L67.6 79.8L69.5 80.0L71.2 80.0L72.8 80.0L74.3 79.8L75.6 79.6L76.7 79.3L77.7 79.0L78.5 78.5L79.2 78.0L79.6 77.4L79.9 76.7L80.0 76.0L79.9 75.2L79.6 74.3L79.2 73.3L78.5 72.3L77.7 71.2L76.7 70.1L75.6 68.9L74.3 67.6L72.8 66.3L71.2 65.0L69.5 63.6L67.6 62.2L65.7 60.8L63.6 59.3L61.5 57.8L59.3 56.2L57.0 54.7L54.7 53.1L52.4 51.6L50.0 50.0L47.6 48.4L45.3 46.9L43.0 45.3L40.7 43.8L38.5 42.2L36.4 40.7L34.3 39.2L32.4 37.8L30.5 36.4L28.8 35.0L27.2 33.7L25.7 32.4L24.4 31.1L23.3 29.9L22.3 28.8L21.5 27.7L20.8 26.7L20.4 25.7L20.1 24.8L20.0 24.0L20.1 23.3L20.4 22.6L20.8 22.0L21.5 21.5L22.3 21.0L23.3 20.7L24.4 20.4L25.7 20.2L27.2 20.0L28.8 20.0L30.5 20.0L32.4 20.2L34.3 20.4L36.4 20.7L38.5 21.0L40.7 21.5L43.0 22.0L45.3 22.6L47.6 23.3L50.0 24.0L52.4 24.8L54.7 25.7L57.0 26.7L59.3 27.7L61.5 28.8L63.6 29.9L65.7 31.1L67.6 32.4L69.5 33.7L71.2 35.0L72.8 36.4L74.3 37.8L75.6 39.2L76.7 40.7L77.7 42.2L78.5 43.8L79.2 45.3L79.6 46.9L79.9 48.4L80.0 50.0Z" fill="none" stroke="#8e6d2e" stroke-width=".85" stroke-linejoin="round" />
+  </svg>
+  <h1 id="name">Rishabh Bansal</h1>
+  <p class="tag">I build mobile apps, hardware prototypes, and AI tools, and many of them started as hackathon projects.</p>
+  <p class="dateline sc">University of Illinois Urbana-Champaign, Class of 2030</p>
+</section>
+
+<main id="notes" class="notes" aria-label="Build notes">
+  <div class="notes-in">
+    <article class="row open" aria-labelledby="lead-title">
+      <div class="t-wrap"><h2 id="lead-title"><a class="t" href="note-smartcane.html">SmartCane</a></h2></div>
+      <span class="d sc">Dec 2024 – Oct 2025</span>
+      <span class="m sc">1 min</span>
+      <div class="opened">
+        <div>
+          <p class="dek2">SmartCane is a cane prototype, built for about $70, that detects obstacles and falls and connects to a Bluetooth app for caregivers.</p>
+          <p class="body">I designed the Arduino hardware and sensors with two others, built the Android app that caregivers connect to over Bluetooth, ran the measurements, and cowrote <a href="https://ieeexplore.ieee.org/document/11414341">the COSITE 2025 paper</a>. A U.S. provisional patent application for SmartCane has been filed under the title “An Assistive Sensory-Based System for Integrated Fall and Obstacle Detection.”</p>
+          <table class="measures">
+            <tr><td>97.75%</td><td>Distance accuracy in bench trials</td></tr>
+            <tr><td>27 of 27</td><td>Simulated falls detected</td></tr>
+            <tr><td>1st place</td><td>County science fair and Stem4All</td></tr>
+          </table>
+          <p class="boundary">These results come from early bench tests and simulated falls, and the cane has not been tested in a clinical study or with elderly users.</p>
+          <p class="more"><a href="note-smartcane.html">Read the build note</a></p>
+        </div>
+        <figure class="plate">
+          <img src="../assets/portfolio/smartcane-paper.webp" width="1077" height="1521" alt="A page from the SmartCane COSITE paper showing the pulse-sensor chart, the caregiver app on a phone, and the use-case diagram." loading="lazy" />
+          <figcaption><span class="no">Plate i</span>A page from the COSITE 2025 paper with the pulse-sensor chart and the caregiver app.</figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="row">
+      <div class="t-wrap"><h3><a class="t" href="note-saferelay.html">SafeRelay</a></h3></div>
+      <span class="d sc">2026</span><span class="m sc">1 min</span>
+      <p class="dek">SafeRelay passes SOS messages between nearby phones over Bluetooth when there is no cell service.</p>
+    </article>
+    <article class="row">
+      <div class="t-wrap"><h3><a class="t" href="note-zoovision.html">ZooVision</a></h3></div>
+      <span class="d sc">Jul 2026</span><span class="m sc">1 min</span>
+      <p class="dek">ZooVision turns hours of overnight zoo footage into a short morning review for keepers.</p>
+    </article>
+    <article class="row">
+      <div class="t-wrap"><h3><a class="t" href="note-muscle-memory.html">Muscle Memory</a></h3></div>
+      <span class="d sc">Aug 2026</span><span class="m sc">1 min</span>
+      <p class="dek">Muscle Memory trains a simulated robot to carry medicine through apartments that change between runs.</p>
+    </article>
+    <article class="row">
+      <div class="t-wrap"><h3><a class="t" href="note-qagent.html">QAgent</a></h3></div>
+      <span class="d sc">2026</span><span class="m sc">1 min</span>
+      <p class="dek">QAgent reproduces web bugs, tests each fix in a separate copy of the code, and attaches proof to the pull request.</p>
+    </article>
+  </div>
+</main>
+
+<section class="about" id="about" aria-labelledby="about-title">
+  <h2 id="about-title">About</h2>
+  <div class="copy">
+    <p>I study Information Sciences + Data Science + Computer Science at the University of Illinois Urbana-Champaign, where I am in the Class of 2030. I am from Fremont, California, and I graduated from American High School in 2026.</p>
+    <p>From July 2024 to September 2025, I was a software engineer intern at Hey, Blue!, where I worked on the iOS app and the website. Most of my other projects started at hackathons, including SafeRelay, ZooVision, Muscle Memory, and QAgent.</p>
+    <p>Outside of school and projects, I have been playing guitar for five years.</p>
+    <p class="more"><a href="about.html">Experience, earlier programs, and other projects</a></p>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <a class="mail" href="mailto:hello@rishabhb.dev">hello@rishabhb.dev</a>
+  </div>
+  <ul>
+    <li><a class="sc" href="https://github.com/rishabhcli">GitHub</a></li>
+    <li><a class="sc" href="https://www.linkedin.com/in/rb-rishabh/">LinkedIn</a></li>
+    <li><a class="sc" href="resume.html">Résumé</a></li>
+  </ul>
+  <p class="end sc">Rishabh Bansal, 2026</p>
+</footer>
+</body>
+</html>
