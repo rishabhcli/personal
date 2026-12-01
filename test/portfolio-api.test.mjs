@@ -58,7 +58,8 @@ describe("public portfolio", () => {
     assert.match(response.headers.get("content-type"), /^text\/html/);
     assert.match(html, /<h1[^>]*>[\s\S]*Rishabh[\s\S]*Bansal\./);
     assert.match(html, /mailto:hello@rishabhb\.dev/);
-    assert.equal((html.match(/class="case case-/g) || []).length, 6);
+    assert.equal((html.match(/class="case case-/g) || []).length, 8);
+    assert.ok(!html.includes("AnchorMesh"));
     assert.ok(!html.includes("command-center.mjs"));
     assert.ok(!html.includes("constellation-canvas"));
     assert.ok(!html.includes("runtime:start"));
@@ -72,7 +73,7 @@ describe("public portfolio", () => {
   });
 
   it("serves local project media and fonts with stable cache headers", async () => {
-    const image = await fetch(`${baseUrl}/assets/portfolio/anchormesh.webp`);
+    const image = await fetch(`${baseUrl}/assets/portfolio/field-awareness.webp`);
     assert.equal(image.status, 200);
     assert.equal(image.headers.get("content-type"), "image/webp");
     assert.match(image.headers.get("cache-control"), /immutable/);

@@ -6,15 +6,15 @@
     <meta name="theme-color" content="#f4f2ec" />
     <meta
       name="description"
-      content="Rishabh Bansal builds resilient software, from offline emergency relays and evidence-backed video review to robotics and local-first developer tools."
+      content="Rishabh Bansal builds resilient software, from farm-robot safety and breast-pathology triage to offline emergency relays, overnight video review, and local-first developer tools."
     />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Rishabh Bansal | Builder" />
     <meta
       property="og:description"
-      content="Offline relays, overnight video review, robots that remember, and QA agents that leave proof."
+      content="Farm-robot safety, pathology triage, offline relays, overnight video review, and agents that leave proof."
     />
-    <meta property="og:image" content="https://rishabhb.dev/assets/portfolio/anchormesh.webp" />
+    <meta property="og:image" content="https://rishabhb.dev/assets/portfolio/field-awareness.webp" />
     <meta property="og:url" content="https://rishabhb.dev" />
     <meta name="twitter:card" content="summary_large_image" />
     <title>Rishabh Bansal | Builder</title>
@@ -29,6 +29,10 @@
         "url": "https://rishabhb.dev",
         "email": "mailto:hello@rishabhb.dev",
         "homeLocation": "Fremont, California",
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": "University of Illinois Urbana-Champaign"
+        },
         "sameAs": [
           "https://github.com/rishabhcli",
           "https://www.linkedin.com/in/rb-rishabh/"
@@ -64,7 +68,7 @@
     <main id="main">
       <section class="hero" id="top" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <p class="eyebrow">Fremont, California / Incoming UIUC</p>
+          <p class="eyebrow">Fremont, California / UIUC Class of 2030</p>
           <h1 id="hero-title"><span>Rishabh</span> <span>Bansal.</span></h1>
           <p class="hero-lede">
             I build software for when the easy path fails: no cell service, twelve hours of footage,
@@ -83,8 +87,8 @@
           <p class="hero-side-statement">Make it useful. Make the limits visible. Then test the weird part.</p>
           <dl>
             <div>
-              <dt>Next</dt>
-              <dd>UIUC, Class of 2030</dd>
+              <dt>Open to</dt>
+              <dd>Summer 2027 internships</dd>
             </div>
             <div>
               <dt>Focus</dt>
@@ -92,7 +96,7 @@
             </div>
             <div>
               <dt>Track record</dt>
-              <dd>6x hackathon winner</dd>
+              <dd>11x hackathon winner</dd>
             </div>
             <div>
               <dt>Off keyboard</dt>
@@ -102,14 +106,14 @@
         </aside>
 
         <div class="hero-tape" aria-hidden="true">
-          <span>BLE</span><span>VIDEO</span><span>ROBOTS</span><span>BROWSERS</span><span>PROOF</span>
+          <span>ROBOTS</span><span>PATHOLOGY</span><span>BLE</span><span>VIDEO</span><span>PROOF</span>
         </div>
       </section>
 
       <section class="section-intro" id="work" aria-labelledby="work-title">
         <p class="section-number">01 / Selected work</p>
         <div>
-          <h2 id="work-title">Six builds worth opening.</h2>
+          <h2 id="work-title">Eight builds worth opening.</h2>
           <p>
             The short version is impact. The build notes hold the architecture, my contribution,
             and the part that is still honestly unfinished.
@@ -117,25 +121,165 @@
         </div>
       </section>
 
-      <section class="case case-anchor" aria-labelledby="anchor-title">
+      <section class="case case-field" aria-labelledby="field-title">
         <div class="case-inner">
           <div class="case-copy">
-            <p class="case-kicker">01 / Flagship / Disaster response</p>
-            <h3 id="anchor-title">AnchorMesh <span aria-hidden="true">→</span> SafeRelay</h3>
+            <p class="case-kicker">01 / Latest / Agricultural robotics</p>
+            <h3 id="field-title">Field Awareness</h3>
+            <p class="case-thesis">
+              Show a farm robot's operator who is close to the machine, and say so plainly when the
+              sensors stop seeing someone.
+            </p>
+            <dl class="impact-grid">
+              <div><dt>1st place</dt><dd>Precision &amp; Digital Ag Hackathon</dd></div>
+              <div><dt>92.1%</dt><dd>People within 2 m tracked</dd></div>
+              <div><dt>34 / 34</dt><dd>Close approaches flagged</dd></div>
+            </dl>
+            <div class="case-contribution">
+              <h4>What I built</h4>
+              <p>
+                As technical lead, I built the perception stack and the replay dashboard. YOLO26x
+                finds people in all four cameras, LiDAR or stereo depth puts a distance on each one,
+                and a Kalman tracker that corrects for the robot's own motion keeps one identity per
+                person. The status banner shows CLEAR, CAUTION, or CLOSE, and switches to DEGRADED
+                when a sensor stream goes quiet.
+              </p>
+            </div>
+            <details>
+              <summary>Build notes</summary>
+              <div class="detail-body">
+                <p>
+                  In the AGHRI recordings from the University of Lincoln, about one in five labelled
+                  person positions is within 2 meters of the robot, and the forward camera alone has
+                  only about 40% of those people in view. On the seven validation recordings, that
+                  camera tracked 21% of the people within 2 meters. All four cameras ranged by LiDAR
+                  and depth tracked 92.1%.
+                </p>
+                <p>
+                  We compared detectors on Databricks across 12,369 validation images, and YOLO26x
+                  found 93.5% of labelled people with 16% fewer false alarms than the baseline. With
+                  the cameras cut for two seconds in every ten, the DEGRADED state brought false
+                  CLEAR readings down from 9.3% to 2.0%.
+                </p>
+                <p>
+                  I built it with Raahim Javaid, our domain lead, at the 2026 Precision &amp; Digital
+                  Agriculture Hackathon at the John Deere Technology Innovation Center in Research
+                  Park. It won the Automation, Robotics &amp; Intelligent Machines track.
+                </p>
+                <p class="boundary">
+                  Evidence boundary: every number comes from offline replays of seven validation
+                  recordings, about 2.4 minutes of labelled data, and the labels come from the same
+                  LiDAR the system reads. The slow-and-stop policy runs in shadow mode and has never
+                  driven a robot.
+                </p>
+              </div>
+            </details>
+            <a class="case-link" href="https://field-awareness.onrender.com" target="_blank" rel="noreferrer">
+              Open the live dashboard <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <figure class="case-figure">
+            <img
+              src="/assets/portfolio/field-awareness.webp"
+              alt="Field Awareness replay dashboard with a 3D view of people around the robot, four camera feeds with LiDAR distances, and a CAUTION status"
+              width="1600"
+              height="1200"
+              loading="eager"
+              fetchpriority="high"
+            />
+            <figcaption>
+              Replaying a real AGHRI v4 recording: four camera feeds ranged by LiDAR and a 3D view of who is near the robot.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="case case-sepia" aria-labelledby="sepia-title">
+        <div class="case-inner case-inner-reverse">
+          <div class="case-copy">
+            <p class="case-kicker">02 / Latest / Computational pathology</p>
+            <h3 id="sepia-title">SEPIA</h3>
+            <p class="case-thesis">
+              Read each breast biopsy image before the pathologist opens it, move likely invasive
+              cases to the front of the queue, and show the evidence behind every read.
+            </p>
+            <dl class="impact-grid">
+              <div><dt>2nd place</dt><dd>Ashby Prize Hackathon</dd></div>
+              <div><dt>31 / 31</dt><dd>Invasive test images flagged</dd></div>
+              <div><dt>20 to 6 min</dt><dd>Simulated wait for invasive cases</dd></div>
+            </dl>
+            <div class="case-contribution">
+              <h4>What I built</h4>
+              <p>
+                I led the software: the pipeline on NCSA's Delta supercomputer that embeds each image
+                with pathology foundation models, a calibrated read with a conformal confidence set,
+                region-level evidence maps, and the review workspace where a pathologist approves
+                drafted follow-up orders before signing a case out. The final call always stays with
+                the pathologist.
+              </p>
+            </div>
+            <details>
+              <summary>Build notes</summary>
+              <div class="detail-body">
+                <p>
+                  The production read is a linear probe on UNI2-h embeddings of 512-pixel regions,
+                  calibrated with temperature scaling and an APS conformal set. On 132 held-out BACH
+                  images it called all 31 invasive images invasive and left 98 of 101 non-invasive
+                  images alone. On real TCGA-BRCA slides it called 22 of 23 FFPE tumor slides and 21
+                  of 25 frozen tumor slides invasive.
+                </p>
+                <p>
+                  In a simulated reading day, sorting by these tiers cut the average wait before an
+                  invasive case was first reviewed from 20.2 minutes to 6.0. I built it with Aarushi
+                  Das, Cheryl Tsai, Nadia Figueroa, and Neev Patel for the 2026 Ashby Prize in
+                  Computational Science Hackathon, hosted by the Cancer Center at Illinois and NCSA.
+                </p>
+                <p class="boundary">
+                  Evidence boundary: SEPIA is a research prototype built on 400 public BACH
+                  microscopy images, each a single field rather than a whole slide. Case arrivals,
+                  frozen sections, and surgical margins in the app are simulated, and no hospital
+                  system is connected.
+                </p>
+              </div>
+            </details>
+            <a class="case-link" href="https://github.com/npate535/Team-44_Ashby_Hackathon" target="_blank" rel="noreferrer">
+              Open SEPIA source <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <figure class="case-figure">
+            <img
+              src="/assets/portfolio/sepia.webp"
+              alt="SEPIA case review showing region-by-region contributions over a breast tissue image beside calibrated probabilities and a conformal confidence set"
+              width="1600"
+              height="1200"
+              loading="lazy"
+            />
+            <figcaption>
+              Case review on a public BACH image (Aresta et al., 2019): region-by-region evidence beside the calibrated read.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="case case-relay" aria-labelledby="relay-title">
+        <div class="case-inner">
+          <div class="case-copy">
+            <p class="case-kicker">03 / Flagship / Disaster response</p>
+            <h3 id="relay-title">SafeRelay</h3>
             <p class="case-thesis">
               Move an SOS packet through nearby phones when cell towers are unavailable, then give
               responders a source-backed operations view when any relay gets online.
             </p>
             <dl class="impact-grid">
-              <div><dt>1st place</dt><dd>Alameda Hacks</dd></div>
-              <div><dt>1st place</dt><dd>JacHacks Social Impact</dd></div>
+              <div><dt>1st place</dt><dd>JacHacks SF Social Impact</dd></div>
               <div><dt>Offline first</dt><dd>BLE store + forward</dd></div>
+              <div><dt>2 apps</dt><dd>Field relay + ops console</dd></div>
             </dl>
             <div class="case-contribution">
               <h4>What I built</h4>
               <p>
-                I led the product and engineering work across the rescue console and the SafeRelay
-                rebuild: Jac cloud ingestion, the CoreBluetooth bridge, packet validation and
+                I led the product and engineering work across the field relay app and the operations
+                console: Jac cloud ingestion, the CoreBluetooth bridge, packet validation and
                 deduplication, background sync, local notifications, and the evidence model behind
                 uploads, acknowledgements, and outcomes.
               </p>
@@ -149,9 +293,8 @@
                   combines verified relay evidence with public USGS, NWS, NOAA, and GDACS context.
                 </p>
                 <p>
-                  I built it with Jerry Wen and Aditya Das. The original won Alameda Hacks in 2025;
-                  the Jac, Capacitor, and native iOS rebuild won the Social Impact track at JacHacks
-                  in 2026.
+                  I built it with Jerry Wen and Aditya Das on Jac, Capacitor, and native iOS. It won
+                  1st place in the Social Impact track at JacHacks SF in July 2026.
                 </p>
                 <p class="boundary">
                   Evidence boundary: a browser demo or protocol test does not prove radio delivery.
@@ -163,17 +306,16 @@
               Open SafeRelay source <span aria-hidden="true">↗</span>
             </a>
           </div>
-          <figure class="case-figure">
+          <figure class="case-figure wide-figure">
             <img
-              src="/assets/portfolio/anchormesh.webp"
-              alt="AnchorMesh demo showing an SOS packet moving through phone, relay, volunteer, gateway, and command nodes"
-              width="1440"
-              height="1000"
-              loading="eager"
-              fetchpriority="high"
+              src="/assets/portfolio/saferelay.webp"
+              alt="SafeRelay operations console listing unverified relay reports above a map layer of clearly labeled synthetic markers"
+              width="1656"
+              height="1035"
+              loading="lazy"
             />
             <figcaption>
-              A clearly labeled simulation of the relay path. It never substitutes demo state for field evidence.
+              The operations console from the JacHacks demo. Relay reports stay marked unverified, and test markers are labeled synthetic.
             </figcaption>
           </figure>
         </div>
@@ -182,7 +324,7 @@
       <section class="case case-zoo" aria-labelledby="zoo-title">
         <div class="case-inner case-inner-reverse">
           <div class="case-copy">
-            <p class="case-kicker">02 / Animal welfare / Video intelligence</p>
+            <p class="case-kicker">04 / Animal welfare / Video intelligence</p>
             <h3 id="zoo-title">ZooVision</h3>
             <p class="case-thesis">
               Turn overnight camera footage into reviewable moments, deterministic triage, and a
@@ -249,7 +391,7 @@
       <section class="case case-muscle" aria-labelledby="muscle-title">
         <div class="case-inner">
           <div class="case-copy">
-            <p class="case-kicker">03 / Robotics / Measured learning</p>
+            <p class="case-kicker">05 / Robotics / Measured learning</p>
             <h3 id="muscle-title">Muscle Memory</h3>
             <p class="case-thesis">
               Keep one robot fixed while its worlds, experience, and high-level task policy evolve.
@@ -291,14 +433,9 @@
                 </p>
               </div>
             </details>
-            <div class="link-row">
-              <a class="case-link" href="https://musclememory.space" target="_blank" rel="noreferrer">
-                Try the live experience <span aria-hidden="true">↗</span>
-              </a>
-              <a class="case-link" href="https://github.com/Developer668/MuscleMemory" target="_blank" rel="noreferrer">
-                Source <span aria-hidden="true">↗</span>
-              </a>
-            </div>
+            <a class="case-link" href="https://github.com/Developer668/MuscleMemory" target="_blank" rel="noreferrer">
+              Open Muscle Memory source <span aria-hidden="true">↗</span>
+            </a>
           </div>
           <figure class="case-figure">
             <img
@@ -316,7 +453,7 @@
       <section class="case case-qagent" aria-labelledby="qagent-title">
         <div class="case-inner case-inner-reverse">
           <div class="case-copy">
-            <p class="case-kicker">04 / Developer tools / Local first</p>
+            <p class="case-kicker">06 / Developer tools / Local first</p>
             <h3 id="qagent-title">QAgent</h3>
             <p class="case-thesis">
               Reproduce a web bug, repair it in an isolated worktree, rerun the browser check, and
@@ -371,7 +508,7 @@
       <section class="case case-cane" aria-labelledby="cane-title">
         <div class="case-inner">
           <div class="case-copy">
-            <p class="case-kicker">05 / Assistive technology / Research</p>
+            <p class="case-kicker">07 / Assistive technology / Research</p>
             <h3 id="cane-title">SmartCane</h3>
             <p class="case-thesis">
               A roughly $70 cane prototype that combines obstacle sensing, fall detection,
@@ -427,7 +564,7 @@
       <section class="case case-kinora" aria-labelledby="kinora-title">
         <div class="case-inner case-inner-reverse">
           <div class="case-copy">
-            <p class="case-kicker">06 / Generative media / Cloud systems</p>
+            <p class="case-kicker">08 / Generative media / Cloud systems</p>
             <h3 id="kinora-title">Kinora</h3>
             <p class="case-thesis">
               Turn a chapter into a sequence of accepted film shots, while keeping character,
@@ -487,7 +624,43 @@
           </div>
         </div>
 
-        <article class="experience-lead">
+        <article class="experience-lead experience-club">
+          <header>
+            <div>
+              <p class="experience-date">Fall 2026 / Now</p>
+              <h3>Member of Technical Staff</h3>
+              <p class="experience-company">Agentic AI @ UIUC / Event Organizer</p>
+            </div>
+            <p class="experience-outcome">My GitHub integration for VoiceOS (YC P25) was merged into the club's integrations repo as v2.5.4.</p>
+          </header>
+          <div class="experience-columns">
+            <div>
+              <h4>VoiceOS integration</h4>
+              <p>
+                Built an MCP integration that lets the VoiceOS voice agent work in GitHub: eight tools
+                for issues, comments, pull requests, reviews, and code search over Composio OAuth,
+                with a confirmation step before any review posts and a clear error when a token expires.
+              </p>
+            </div>
+            <div>
+              <h4>Build nights</h4>
+              <p>
+                Organized the Lovable build night in November, from the product-tour deck to the demo
+                apps, and the ElevenLabs voice-agents build night, from the sponsor pitch to the
+                Devpost gallery where attendees vote on each other's projects.
+              </p>
+            </div>
+            <div>
+              <h4>Sponsors</h4>
+              <p>
+                Pitched engineers and recruiters at more than 30 companies on sponsoring club events
+                and student credits.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="experience-lead experience-heyblue">
           <header>
             <div>
               <p class="experience-date">July 2024 – September 2025</p>
@@ -574,6 +747,68 @@
 
         <div class="project-list">
           <article>
+            <p class="project-year">2026 / Databricks track</p>
+            <h3>Risk Takers</h3>
+            <p>
+              Built a Databricks pipeline with Raahim Javaid and Daniel Xu that reads supply-chain news,
+              predicts which suppliers are about to break, and picks the 13-week ordering plan that holds
+              up best across 250 simulated futures. Won the Databricks track at the DSDG Supply Chain
+              Disruptor Hackathon and finished 1st on the public leaderboard.
+            </p>
+            <a href="https://youtu.be/xbWhkGZHRC4" target="_blank" rel="noreferrer">Demo video <span aria-hidden="true">↗</span></a>
+          </article>
+          <article>
+            <p class="project-year">2026 / 2nd of 300+ apps</p>
+            <h3>SUPREME Petty Court</h3>
+            <p>
+              Built with Aditya Das and Jerry Wen at MongoDB .local Build Fest. You file a petty dispute,
+              and the court rules on it by citing earlier cases saved to Atlas as precedent; overturned
+              rulings stop being citable. It finished 2nd with 275 attendee votes.
+            </p>
+            <a href="https://apps.mongodb-build-lab.com/apps/6213ce39-3e6a-43d4-a900-e4ed824ee27d/supreme-petty-court/" target="_blank" rel="noreferrer">Try it <span aria-hidden="true">↗</span></a>
+          </article>
+          <article>
+            <p class="project-year">2026 / Best Physical Health Tool</p>
+            <h3>Return to Neutral</h3>
+            <p>
+              Built a browser webcam check of how accurately someone can return their head to where it
+              started. The estimator was validated on 693 synthetic poses at a mean error of 2.03 degrees,
+              and it is not a diagnostic tool. Won Best Physical Health Tool at Hack for Humanity.
+            </p>
+            <a href="https://devpost.com/software/return-to-neutral" target="_blank" rel="noreferrer">Devpost <span aria-hidden="true">↗</span></a>
+          </article>
+          <article>
+            <p class="project-year">2026 / 54 hackathon</p>
+            <h3>KamionVision</h3>
+            <p>
+              Built with four teammates for the Kamion track at 54, the Founders startup hackathon. Drop in
+              a seller's truck photos and it reads the odometer, grades visible tire and frame wear, and
+              prices the truck against real Turkish listings. We collected 200 trucks and 3,729 photos
+              ourselves, and the price range covered 80.3% of test trucks. It did not place.
+            </p>
+            <a href="https://github.com/DaniyalAA1/kamionvision" target="_blank" rel="noreferrer">Source <span aria-hidden="true">↗</span></a>
+          </article>
+          <article>
+            <p class="project-year">2026 / 45-minute build</p>
+            <h3>CAT Intelligence</h3>
+            <p>
+              Rebuilt caterpillar.com as a 2028 site at Caterpillar's Build in the Dark. Nine WebMCP tools
+              let agents get quotes, find careers, and search the site, and a Cursor SDK agent shows the
+              source page behind every answer.
+            </p>
+            <a href="https://github.com/rishabhcli/caterpillar-site" target="_blank" rel="noreferrer">Source <span aria-hidden="true">↗</span></a>
+          </article>
+          <article>
+            <p class="project-year">2026 / Game</p>
+            <h3>Jev Royale</h3>
+            <p>
+              Built a browser battle royale in JavaScript and Three.js where five bots run on TypeSafe AI's
+              Jev. Each bot has its own accuracy, reaction time, and building style, and a state machine
+              decides when it chases, fights, builds, or retreats.
+            </p>
+            <a href="https://github.com/rishabhcli/JevRoyale" target="_blank" rel="noreferrer">Source <span aria-hidden="true">↗</span></a>
+          </article>
+          <article>
             <p class="project-year">2026 / 1st place</p>
             <h3>FairValue</h3>
             <p>
@@ -655,8 +890,8 @@
         </div>
         <div class="about-copy">
           <p>
-            I am an incoming University of Illinois Urbana-Champaign student studying Information
-            Sciences + Data Science. I like projects where software has to meet a physical or human
+            I am a first-year student at the University of Illinois Urbana-Champaign studying
+            Information Sciences + Data Science + Computer Science. I like projects where software has to meet a physical or human
             constraint: radios go to sleep, model output is uncertain, robots fall, and users do not
             owe the interface patience.
           </p>
@@ -664,6 +899,12 @@
             That is why my projects keep returning to local-first state, deterministic policy,
             receipts, visible failure, and real operator workflows. I move fast at hackathons, but I
             do not think speed is an excuse to hide what is simulated, unverified, or still broken.
+          </p>
+          <p>
+            At Illinois I am a Member of Technical Staff at Agentic AI @ UIUC, where I build
+            integrations for VoiceOS and organize build nights with companies like Lovable and
+            ElevenLabs. Campus hackathons have also pulled me into two fields I had never worked in:
+            breast-cancer pathology and farm-robot safety.
           </p>
           <p>
             I have been playing guitar for years, enjoy a slightly absurd side project, and do my
@@ -685,7 +926,7 @@
 
     <footer>
       <p>Rishabh Bansal / <span data-year>2026</span></p>
-      <p>Designed and built in Fremont, CA.</p>
+      <p>Built in Fremont, CA and Urbana, IL.</p>
       <a href="#top">Back to top ↑</a>
     </footer>
 

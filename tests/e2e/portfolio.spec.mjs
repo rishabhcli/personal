@@ -49,7 +49,9 @@ test("desktop portfolio leads with impact and keeps the evidence available", asy
   await expect(emailLinks.first()).toHaveAttribute("href", "mailto:hello@rishabhb.dev");
 
   const selectedProjects = [
-    "AnchorMesh → SafeRelay",
+    "Field Awareness",
+    "SEPIA",
+    "SafeRelay",
     "ZooVision",
     "Muscle Memory",
     "QAgent",
@@ -64,6 +66,14 @@ test("desktop portfolio leads with impact and keeps the evidence available", asy
   await expect(page.locator("body")).not.toContainText("rishabh.rb@icloud.com");
   await expect(page.locator("body")).not.toContainText("rishabhb.me");
   await expect(page.locator("body")).not.toContainText("rishabhb.tech");
+  await expect(page.locator("body")).not.toContainText("AnchorMesh");
+  await expect(page.locator('a[href*="musclememory.space"]')).toHaveCount(0);
+  await expect(page.locator(".hero-side")).toContainText("11x hackathon winner");
+
+  const fieldDetails = page.locator(".case-field details");
+  await fieldDetails.locator("summary").click();
+  await expect(fieldDetails).toContainText("DEGRADED");
+  await expect(page.locator(".case-sepia")).toContainText("research prototype");
 
   const zooDetails = page.locator(".case-zoo details");
   await zooDetails.locator("summary").click();
@@ -71,8 +81,9 @@ test("desktop portfolio leads with impact and keeps the evidence available", asy
   await expect(zooDetails).toContainText("DataGaps");
 
   await expect(page.getByRole("heading", { name: "Software Engineer Intern" })).toBeVisible();
-  await expect(page.locator(".experience-lead")).toContainText("Supabase-backed live map");
-  await expect(page.locator(".experience-lead")).toContainText("TestFlight");
+  await expect(page.locator(".experience-heyblue")).toContainText("Supabase-backed live map");
+  await expect(page.locator(".experience-heyblue")).toContainText("TestFlight");
+  await expect(page.locator(".experience-club")).toContainText("VoiceOS");
   await expect(page.locator(".case-cane")).toContainText("preliminary bench and simulated trials");
 
   await page.locator("img").last().scrollIntoViewIfNeeded();

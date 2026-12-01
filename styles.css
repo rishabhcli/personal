@@ -44,6 +44,8 @@
   --lilac: #e6e1ff;
   --green: #ddf9d5;
   --peach: #ffddd2;
+  --wheat: #f3e8c4;
+  --rose: #ffdce8;
   --font-display: "Bricolage Grotesque", Arial, sans-serif;
   --font-mono: "IBM Plex Mono", Menlo, monospace;
   --content: 1480px;
@@ -396,7 +398,15 @@ summary {
   border-bottom: 2px solid var(--ink);
 }
 
-.case-anchor {
+.case-field {
+  background: var(--wheat);
+}
+
+.case-sepia {
+  background: var(--rose);
+}
+
+.case-relay {
   background: var(--ink);
   color: var(--white);
 }
@@ -572,8 +582,8 @@ details[open] summary::after {
   display: inline-block;
 }
 
-.case-anchor .case-link,
-.case-anchor summary {
+.case-relay .case-link,
+.case-relay summary {
   color: var(--lime);
 }
 
@@ -584,6 +594,7 @@ details[open] summary::after {
 
 .case-figure > img {
   width: 100%;
+  height: auto;
   aspect-ratio: 4 / 3;
   border: 2px solid var(--ink);
   background: var(--white);
@@ -592,9 +603,13 @@ details[open] summary::after {
   box-shadow: 12px 12px 0 var(--ink);
 }
 
-.case-anchor .case-figure > img {
+.case-relay .case-figure > img {
   border-color: var(--white);
   box-shadow: 12px 12px 0 var(--orange);
+}
+
+.wide-figure > img {
+  aspect-ratio: 16 / 10;
 }
 
 .case-figure figcaption {
@@ -1128,11 +1143,11 @@ footer p {
   }
 
   .case-figure > img,
-  .case-anchor .case-figure > img {
+  .case-relay .case-figure > img {
     box-shadow: 8px 8px 0 var(--ink);
   }
 
-  .case-anchor .case-figure > img {
+  .case-relay .case-figure > img {
     box-shadow: 8px 8px 0 var(--orange);
   }
 
