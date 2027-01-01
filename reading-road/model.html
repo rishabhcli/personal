@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reading Road: the listening model</title><style>body{font:18px/1.55 -apple-system,system-ui,sans-serif;max-width:42rem;margin:3rem auto;padding:0 1.2rem;color:#22303a;background:#fffdf8}h1{font-size:2rem}h2{font-size:1.2rem;margin-top:2rem}.short{font-weight:600}footer{margin-top:3rem;color:#66727a;font-size:.9rem}@media(prefers-color-scheme:dark){body{background:#14191d;color:#e9eef1}footer{color:#9aa6ad}}</style></head><body>
+<h1>Reading Road: the listening model</h1>
+<p class="short">The app understands what a child reads with a small network that runs on the iPad itself. You may download it, use it and change it.</p>
+<h2>Download</h2>
+<p><a href="https://github.com/rishabhcli/personal/releases/download/reading-road-ear-1/reading-road-ear-1.zip">reading-road-ear-1.zip</a>: a Core ML model for iOS 18 and macOS 15 or later. It gets four seconds of speech and writes down, fifty times a second, which of the 39 sounds of English it hears, or none of them. There are no recordings of anybody in it.</p>
+<h2>License</h2>
+<p><a href="https://creativecommons.org/licenses/by-sa/3.0/">Creative Commons Attribution-ShareAlike 3.0</a> (CC BY-SA 3.0). If you pass on a changed version, offer it under the same license and name these sources. It comes without any warranty.</p>
+<h2>Sources</h2>
+<p>Based on <a href="https://huggingface.co/microsoft/wavlm-base-plus">WavLM base plus</a> by Microsoft, CC BY-SA 3.0.</p>
+<p>Trained with <a href="https://www.openslr.org/12">LibriSpeech</a> and <a href="https://www.openslr.org/101">speechocean762</a>, both CC BY 4.0, and the <a href="https://github.com/cmusphinx/cmudict">CMU Pronouncing Dictionary</a>.</p>
+<h2>What was changed</h2>
+<p>It was trained further to recognize single sounds, made smaller, stored with 8 and 16 bits, and turned into a Core ML model. Neither Microsoft nor the makers of the recordings have anything to do with this app.</p>
+<footer>Reading Road is published by Rishabh Bansal.</footer></body></html>
